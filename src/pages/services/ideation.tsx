@@ -1,0 +1,64 @@
+import React from "react";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { ClipboardList, Users, BarChart2, Layers, FlaskConical } from "lucide-react";
+
+const ideationVisual = "/lovable-uploads/ideation 2.jpeg";
+
+const ideationCards = [
+  {
+    icon: <ClipboardList className="w-10 h-10 text-beacon-green-600 mb-3 animate-bounce-once" />, // Market research
+    text: "Market research & Consumer Insight",
+  },
+  {
+    icon: <Users className="w-10 h-10 text-beacon-gold-600 mb-3 animate-bounce-once" />, // Understanding Consumer Demand
+    text: "Understanding Consumer Demand",
+  },
+  {
+    icon: <BarChart2 className="w-10 h-10 text-beacon-green-600 mb-3 animate-bounce-once" />, // Trend Analysis
+    text: "Trend Analysis",
+  },
+  {
+    icon: <Layers className="w-10 h-10 text-beacon-gold-600 mb-3 animate-bounce-once" />, // Competitive Landscape
+    text: "Competitive Landscape",
+  },
+  
+];
+
+const IdeationPage = () => {
+  useScrollAnimation();
+  React.useEffect(() => { window.scrollTo({ top: 0, behavior: "smooth" }); }, []);
+  return (
+    <>
+      <Header />
+      <main className="min-h-screen bg-white pt-24 pb-16 font-['Playfair_Display'] flex flex-col">
+        <div className="flex flex-col md:flex-row w-full max-w-7xl mx-auto rounded-3xl shadow-2xl overflow-hidden animate-fade-in-up" style={{background: "#FFD966"}}>
+          {/* Left visual */}
+          <div className="md:w-1/2 w-full flex flex-col items-center justify-center p-8 gap-6 bg-[#FFD966]">
+            <img src={ideationVisual} alt="Ideation Visual" className="w-full max-w-md rounded-2xl shadow-xl object-cover" style={{minHeight: 320}} />
+          </div>
+          {/* Right content */}
+          <div className="md:w-1/2 w-full flex flex-col justify-center p-10 bg-white">
+            <h1 className="text-4xl md:text-5xl font-extrabold text-beacon-green-700 mb-6 leading-tight animate-fade-in-up">IDEATION</h1>
+            <p className="text-lg md:text-xl text-gray-700 mb-8 animate-fade-in-up">From understanding consumer demand to competitive landscape analysis, we help you conceptualize and innovate.</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {ideationCards.map((card, idx) => (
+                <div
+                  key={idx}
+                  className="bg-white rounded-xl shadow-lg p-8 flex flex-col items-center text-center animate-on-scroll hover:scale-105 transition-transform duration-300"
+                >
+                  {card.icon}
+                  <div className="text-lg font-semibold text-beacon-green-700 animate-on-scroll mt-2">{card.text}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+};
+
+export default IdeationPage;

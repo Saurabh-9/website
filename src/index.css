@@ -1,0 +1,333 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Beacon Global Foods Design System */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 142 71% 45%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 45 93% 47%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 142 71% 45%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 142 71% 45%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 142 71% 45%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 45 93% 47%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 142 71% 45%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 142 71% 45%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-playfair text-foreground;
+  }
+}
+
+@layer components {
+  .parallax-bg {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-beacon-green-600 to-beacon-gold-500 bg-clip-text text-transparent;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-xl;
+  }
+
+  .section-padding {
+    @apply py-16 px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-md bg-white/10 border border-white/20;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-gradient-to-r from-beacon-green-600 to-beacon-green-700 hover:from-beacon-green-700 hover:to-beacon-green-800 transition-all duration-300 transform hover:scale-105 shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-3 border-2 border-beacon-green-600 text-base font-medium rounded-lg text-beacon-green-600 bg-transparent hover:bg-beacon-green-600 hover:text-white transition-all duration-300;
+  }
+
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease-out;
+  }
+
+  .animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .story-link {
+    @apply relative inline-block transition-colors;
+  }
+  .story-link::after {
+    content: "";
+    @apply absolute left-0 bottom-0 w-full h-[2.5px] bg-beacon-green-600 scale-x-0 origin-left transition-transform duration-300;
+    transition-timing-function: cubic-bezier(.4,0,.2,1);
+  }
+  .story-link:hover::after {
+    @apply scale-x-100;
+  }
+
+  .animate-scale-in {
+    opacity: 0;
+    transform: scale(0.85) translateY(30px);
+    transition: opacity 0.5s cubic-bezier(.68,-0.55,.27,1.55), transform 0.5s cubic-bezier(.68,-0.55,.27,1.55);
+  }
+  .animate-scale-in.visible {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  .animate-bounce-once {
+    animation: bounce-once 0.8s 1;
+  }
+
+  /* New process pop animation for ProcessStepCard */
+  @keyframes process-pop {
+    0% {
+      opacity: 0;
+      transform: translateY(64px) scale(0.92) rotate(-3deg);
+    }
+    80% {
+      opacity: 1;
+      transform: translateY(-4px) scale(1.04) rotate(1deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(0);
+    }
+  }
+
+  .animate-process-pop {
+    animation: process-pop 0.85s cubic-bezier(.22,1.15,.41,0.99) both;
+  }
+
+  /* Brand carousel animation */
+  @keyframes brand-carousel {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+  .animate-brand-carousel {
+    animation: brand-carousel 30s linear infinite;
+    will-change: transform;
+  }
+
+  /* Robust correction for dark text/border util classes that break in dark mode: */
+  .text-black,
+  .text-gray-900,
+  .dark .text-black,
+  .dark .text-gray-900 {
+    @apply text-foreground !important;
+    color: hsl(var(--foreground)) !important;
+  }
+  .border-black,
+  .border-gray-900,
+  .dark .border-black,
+  .dark .border-gray-900 {
+    @apply border-foreground !important;
+    border-color: hsl(var(--foreground)) !important;
+  }
+
+  /* Add strong class for forced white text/border in dark mode (rare usage): */
+  .dark\:text-white {
+    @apply dark:text-white !important;
+    color: #fff !important;
+  }
+  .dark\:border-white {
+    @apply dark:border-white !important;
+    border-color: #fff !important;
+  }
+
+  /* 
+  NOTE FOR DEVELOPERS:
+  Don't use text-black, text-gray-900, border-black, or border-gray-900.
+  Instead prefer text-foreground and border-foreground for proper dark mode support.
+  */
+
+  /* Add a white text utility for highlighted lines in dark mode */
+  .dark\:text-white {
+    @apply dark:text-white;
+  }
+
+  .about-card-reveal {
+    max-height: 24rem !important;
+    opacity: 1 !important;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .animate-pop {
+    animation: popIn 0.25s cubic-bezier(.4,2,.6,1) both;
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+}
+
+@keyframes bounce-once {
+  0% { transform: scale(1); }
+  20% { transform: scale(1.15, 0.9); }
+  40% { transform: scale(0.95, 1.05); }
+  60% { transform: scale(1.05, 0.98); }
+  80% { transform: scale(0.98,1.02); }
+  100% { transform: scale(1); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-beacon-green-500 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-beacon-green-600;
+}
+
+/* Loading spinner */
+.loading-spinner {
+  @apply inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin;
+}
+
+/* Staggered animation delays for child elements */
+.stagger-children > *:nth-child(1) { animation-delay: 0.02s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.11s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.20s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.29s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.38s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.47s; }
+
+@media (prefers-reduced-motion) {
+  .animate-on-scroll,
+  .stagger-children > * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Subtle floating for visual elements */
+.icon-animate-float {
+  @apply animate-icon-float;
+}
+
+/* Entrance fade-in for images/blocks */
+.entrance-fade {
+  @apply animate-fade-in;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.entrance-fade {
+  animation: fade-in 0.5s ease-out forwards;
+}
