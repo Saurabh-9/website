@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { ClipboardList, Users, BarChart2, Layers, FlaskConical, CheckCircle, Lightbulb, Rocket, Search, TrendingUp } from "lucide-react";
 
-const ideationVisual = "/lovable-uploads/ideation 2.jpeg";
+const ideationVisual = "/lovable-uploads/ideation2.jpeg";
 
 const ideationCards = [
   {

@@ -37,7 +37,7 @@ const ServiceFoodSafety = () => {
           {/* Left visual */}
           <div className="md:w-1/2 w-full flex flex-col items-center justify-center p-0 bg-[#FFD966] min-h-[400px] relative">
             <div className="absolute inset-0 w-full h-full">
-              <img src="/lovable-uploads/food 2.jpg" alt="Food Safety Visual" className="w-full h-full object-cover rounded-2xl shadow-xl" style={{ minHeight: 0, minWidth: 0 }} />
+              <img src="/lovable-uploads/food2.jpg" alt="Food Safety Visual" className="w-full h-full object-cover rounded-2xl shadow-xl" style={{ minHeight: 0, minWidth: 0 }} />
             </div>
           </div>
           {/* Right content */}
