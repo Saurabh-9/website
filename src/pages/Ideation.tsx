@@ -3,29 +3,29 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { ClipboardList, Users, BarChart2, Layers, FlaskConical, CheckCircle, Lightbulb, Rocket, Search, TrendingUp } from "lucide-react";
-import IdeationVisuals from "@/components/IdeationVisuals";
 
+// Fix: Use correct path for Vite public assets
 const ideationVisual = "/lovable-uploads/ideation 2.jpeg";
 
 const ideationCards = [
   {
-    icon: <ClipboardList className="w-10 h-10 text-beacon-green-600 mb-3 animate-bounce-once" />, // Market research
+
     text: "Market research & Consumer Insight",
   },
   {
-    icon: <Users className="w-10 h-10 text-beacon-gold-600 mb-3 animate-bounce-once" />, // Understanding Consumer Demand
+   
     text: "Understanding Consumer Demand",
   },
   {
-    icon: <BarChart2 className="w-10 h-10 text-beacon-green-600 mb-3 animate-bounce-once" />, // Trend Analysis
+
     text: "Trend Analysis",
   },
   {
-    icon: <Layers className="w-10 h-10 text-beacon-gold-600 mb-3 animate-bounce-once" />, // Competitive Landscape
+   
     text: "Competitive Landscape",
   },
   {
-    icon: <FlaskConical className="w-10 h-10 text-beacon-green-600 mb-3 animate-bounce-once" />, // Ingredients Insight
+   
     text: "Ingredients Insight",
   },
 ];
@@ -62,8 +62,10 @@ const IdeationPage = () => {
         </svg>
         <div className="flex flex-col md:flex-row w-full max-w-7xl mx-auto rounded-3xl shadow-2xl overflow-hidden animate-fade-in-up relative z-10" style={{background: "#FFD966"}}>
           {/* Left visual */}
-          <div className="md:w-1/2 w-full flex flex-col items-center justify-center p-8 gap-6 bg-[#FFD966]">
-            <img src={ideationVisual} alt="Ideation Visual" className="w-full max-w-md rounded-2xl shadow-xl object-cover" style={{minHeight: 320}} />
+          <div className="md:w-1/2 w-full flex flex-col items-center justify-center p-0 bg-[#FFD966] min-h-[400px] relative">
+            <div className="absolute inset-0 w-full h-full">
+              <img src={ideationVisual} alt="Ideation Visual" className="w-full h-full object-cover rounded-2xl shadow-xl" style={{ minHeight: 0, minWidth: 0 }} />
+            </div>
           </div>
           {/* Right content */}
           <div className="md:w-1/2 w-full flex flex-col justify-center p-10 bg-white">
@@ -75,7 +77,6 @@ const IdeationPage = () => {
                   key={idx}
                   className="bg-white rounded-xl shadow-lg p-8 flex flex-col items-center text-center animate-on-scroll hover:scale-105 transition-transform duration-300"
                 >
-                  {card.icon}
                   <div className="text-lg font-semibold text-beacon-green-700 animate-on-scroll mt-2">{card.text}</div>
                 </div>
               ))}
@@ -98,11 +99,7 @@ const IdeationPage = () => {
             ))}
           </div>
         </div>
-        {/* Visual Gallery */}
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8 text-beacon-green-700">Ideation in Action</h2>
-          <IdeationVisuals />
-        </div>
+        {/* Removed: Visual Gallery (Ideation in Action) */}
       </main>
       <Footer />
     </>

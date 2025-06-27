@@ -51,7 +51,7 @@ const CFTRICollaboration = () => {
               <div className="flex items-center justify-center space-x-8 mb-8">
                 <div className="text-center">
                   <img
-                    src="public/lovable-uploads/beacon-logo.png"
+                    src="lovable-uploads/beacon-logo.png"
                     alt="Beacon Global Foods"
                     className="w-20 h-20 rounded-xl object-cover mx-auto mb-2" // square frame
                   />
@@ -66,7 +66,7 @@ const CFTRICollaboration = () => {
                 </div>
                 <div className="text-center">
                   <img
-                    src="public/lovable-uploads/Screenshot 2025-06-24 at 2.39.16 PM.png"
+                    src="lovable-uploads/Screenshot 2025-06-24 at 2.39.16 PM.png"
                     alt="CFTRI"
                     className="w-20 h-20 rounded-xl object-cover mx-auto mb-2" // square frame
                   />

@@ -33,8 +33,11 @@ const ServiceLabellingLicensing = () => {
       <main className="min-h-screen bg-white pt-24 pb-16 flex flex-col" style={{ fontFamily: 'Times New Roman, Times, serif' }}>
         <div className="flex flex-col md:flex-row w-full max-w-7xl mx-auto rounded-3xl shadow-2xl overflow-hidden animate-fade-in-up" style={{background: "#FFD966"}}>
           {/* Left visual */}
-          <div className="md:w-1/2 w-full flex flex-col items-center justify-center p-8 gap-6 bg-[#FFD966]">
-            <img src="/public/lovable-uploads/lebelling 2.avif" alt="Labelling Visual" className="w-full max-w-md rounded-2xl shadow-xl object-cover" style={{minHeight: 320}} />
+          <div className="md:w-1/2 w-full flex flex-col items-center justify-center p-0 bg-[#FFD966] min-h-[400px] relative">
+            <div className="absolute inset-0 w-full h-full">
+              <img src="/lovable-uploads/lebelling 2.avif" alt="Labelling Visual" className="w-full h-full object-cover rounded-2xl shadow-xl" style={{ borderRadius: "0", boxShadow: "none" }}
+/>
+            </div>
           </div>
           {/* Right content */}
           <div className="md:w-1/2 w-full flex flex-col justify-center p-10 bg-white">

@@ -12,12 +12,12 @@ const Hero = () => {
 
   const slides = [
     {
-      image: "public/lovable-uploads/Hero1.png", // Your lab hands/science image
+      image: "lovable-uploads/Hero1.png", // Your lab hands/science image
       title: "Science-led Product Innovation",
       subtitle: "From bench to shelf: expertise in R&D, safety, and rapid commercialization",
     },
     {
-      image: "/lovable-uploads/5f050f88-e665-432d-bb17-421a78c5b356.png", // Your QA/inspection scientist
+      image: "lovable-uploads/5f050f88-e665-432d-bb17-421a78c5b356.png", // Your QA/inspection scientist
       title: "Excellence in Food Safety & Quality",
       subtitle: "Backed by CFTRI alumni—driven to set new industry benchmarks",
     },
@@ -27,7 +27,7 @@ const Hero = () => {
       subtitle: "Blending science, tradition and technology for the future of F&B",
     },
     {
-      image: "public/lovable-uploads/Hero2.png", // Indian sweets/culture
+      image: "lovable-uploads/Hero2.png", // Indian sweets/culture
       title: "Celebrating Indian Heritage, Delivering Global Standards",
       subtitle: "Multi-generational team with diverse global market expertise",
     }

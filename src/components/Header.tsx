@@ -102,9 +102,7 @@ const Header = () => {
                   }}
                 >
                   <button
-                    className={`font-medium transition-colors duration-300 hover:text-beacon-green-500 ${
-                      isScrolled ? 'text-gray-900' : 'text-white'
-                    }`}
+                    className="font-medium transition-colors duration-300 text-black hover:text-beacon-green-500"
                   >
                     {item.label}
                   </button>
@@ -146,9 +144,7 @@ const Header = () => {
                       scrollToSection(item.href);
                     }
                   }}
-                  className={`font-medium transition-colors duration-300 hover:text-beacon-green-500 ${
-                    isScrolled ? 'text-gray-900' : 'text-white'
-                  }`}
+                  className="font-medium transition-colors duration-300 text-black hover:text-beacon-green-500"
                 >
                   {item.label}
                 </button>
@@ -193,7 +189,7 @@ const Header = () => {
                       scrollToSection(item.href);
                     }
                   }}
-                  className="block w-full text-left py-2 text-gray-900 font-medium hover:text-beacon-green-500 transition-colors"
+                  className="block w-full text-left py-2 text-black font-medium hover:text-beacon-green-500 transition-colors"
                 >
                   {item.label}
                 </button>

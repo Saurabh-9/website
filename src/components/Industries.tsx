@@ -5,82 +5,82 @@ const industries = [
 	{
 		name: "Bakery",
 		desc: "Fresh bread, pastries, cakes, and innovative baked goods.",
-		image: "public/lovable-uploads/bakery.webp",
+		image: "  lovable-uploads/bakery.webp",
 	},
 	{
 		name: "Beverage",
 		desc: "Juices, soft drinks, teas, coffee, and functional beverages.",
-		image: "public/lovable-uploads/bevrages'.jpg",
+		image: "lovable-uploads/bevrages'.jpg",
 	},
 	{
 		name: "Confectionery",
 		desc: "Chocolates, candies, gums, and sweet treats.",
-		image: "public/lovable-uploads/Confectionery.webp",
+		image: "lovable-uploads/Confectionery.webp",
 	},
 	{
 		name: "Spices and Condiments",
 		desc: "Blends, seasonings, sauces, and culinary enhancers.",
-		image: "public/lovable-uploads/Spices and Condiments .jpg",
+		image: "lovable-uploads/Spices and Condiments .jpg",
 	},
 	{
 		name: "Vegan / Plant-Based",
 		desc: "Meat alternatives, dairy-free, and plant-powered foods.",
-		image: "public/lovable-uploads/Vegan : Plant-Based.jpg",
+		image: "lovable-uploads/Vegan : Plant-Based.jpg",
 	},
 	{
 		name: "Nutraceuticals",
 		desc: "Supplements, vitamins, and functional nutrition products.",
-		image: "public/lovable-uploads/Nutraceuticals.jpeg",
+		image: "lovable-uploads/Nutraceuticals.jpeg",
 	},
 	{
 		name: "Functional and Novel Foods",
 		desc: "Foods with added health benefits and innovative ingredients.",
-		image: "public/lovable-uploads/Functional and Novel Foods.jpg",
+		image: "lovable-uploads/Functional and Novel Foods.jpg",
 	},
 	{
 		name: "INFANT-NUTRITION",
 		desc: "Infant formula, baby cereals, and toddler nutrition.",
-		image: "public/lovable-uploads/INFANT-NUTRITION.jpg",
+		image: "lovable-uploads/INFANT-NUTRITION.jpg",
 	},
 	{
 		name: "Pet Foods",
 		desc: "Nutritious and safe foods for pets and companion animals.",
-		image: "public/lovable-uploads/Pet Foods.jpg",
+		image: "lovable-uploads/Pet Foods.jpg",
 	},
 	{
 		name: "Frozen / RTC / RTE",
 		desc: "Frozen foods, ready-to-cook, and ready-to-eat meals.",
-		image: "public/lovable-uploads/Frozen : RTC : RTE.webp",
+		image: "lovable-uploads/Frozen : RTC : RTE.webp",
 	},
 	{
 		name: "Dairy",
 		desc: "Milk, cheese, yogurt, and dairy-based innovations.",
-		image: "public/lovable-uploads/Dairy.jpg",
+		image: "lovable-uploads/Dairy.jpg",
 	},
 	{
 		name: "Savoury",
 		desc: "Snacks, extruded products, and savory treats.",
-		image: "public/lovable-uploads/Savoury.jpg",
+		image: "lovable-uploads/Savoury.jpg",
 	},
 	{
 		name: "Dry Blends and Premixes",
 		desc: "Bakery, beverage, and culinary premixes and blends.",
-		image: "public/lovable-uploads/Dry Blends and Premixes.avif",
+		image: "lovable-uploads/Dry Blends and Premixes.avif",
 	},
 	{
 		name: "Health Foods/ Supplements",
 		desc: "Nutritional bars, powders, and dietary supplements.",
-		image: "public/lovable-uploads/Health Foods: Supplements.webp",
+		image: "lovable-uploads/Health Foods: Supplements.webp",
 	},
 	{
 		name: "Organic Foods",
 		desc: "Certified organic products across all food categories.",
-		image: "public/lovable-uploads/Organic Foods.jpg",
+		image: "lovable-uploads/Organic Foods.jpg",
 	},
 	{
 		name: "Traditional Foods",
 		desc: "Ethnic, regional, and heritage food specialties.",
-		image: "public/lovable-uploads/Traditional Foods.jpg",
+		image: "lovable-uploads/Traditional Foods.jpg",
 	},
 ];
 

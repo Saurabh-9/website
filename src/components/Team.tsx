@@ -28,7 +28,7 @@ const Team = () => {
       name: "Dr. Harshul Vora",
       role: "Chief Innovation Officer",
       bio: "Steering innovation at Beacon Global Foods, Dr. Vora brings deep research expertise and global insights to unlock new market possibilities.",
-      image: "public/lovable-uploads/Screenshot 2025-06-26 at 11.43.44 AM.png",
+      image: "lovable-uploads/Screenshot 2025-06-26 at 11.43.44 AM.png",
       linkedin: "https://www.linkedin.com/in/dr-harshul-vora-bb11549/?originalSubdomain=au",
       email: "harshul@beaconglobalfoods.com"
     },
@@ -37,7 +37,7 @@ const Team = () => {
       name: "Asish Kumar Pal",
       role: "Chief Technical Officer",
       bio: "Crafting scalable tech solutions, Asish leads the digital transformation at Beacon Global Foods with a focus on efficiency and quality.",
-      image: "/lovable-uploads/6009bd62-834d-41af-8e53-1a8aeae7f976.png",
+      image: "lovable-uploads/6009bd62-834d-41af-8e53-1a8aeae7f976.png",
       linkedin: "https://www.linkedin.com/in/asish-kumar-pal/",
       email: "asish@beaconglobalfoods.com"
     }

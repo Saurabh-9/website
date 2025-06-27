@@ -5,23 +5,23 @@ import { Star } from 'lucide-react';
 const Clients = () => {
   // Array of 18 brand logo image paths
   const brandLogos = [
-    "public/lovable-uploads/Stroom.webp",
-    "public/lovable-uploads/Client 2.jpg",
-    "public/lovable-uploads/client 3.png",
-    "public/lovable-uploads/client  4.png",
-    "public/lovable-uploads/client 5.png",
-    "public/lovable-uploads/client 6.jpeg",
-    "public/lovable-uploads/client 7.jpeg",
-    "public/lovable-uploads/client 8.webp",
-    "public/lovable-uploads/client 9.png",
-    "public/lovable-uploads/client 10.png",
-    "public/lovable-uploads/client 11.webp",
-    "public/lovable-uploads/client 12.png",
-    "public/lovable-uploads/client 13.png",
-    "public/lovable-uploads/client 14.png",
-    "public/lovable-uploads/client 15.png",
-    "public/lovable-uploads/logo16.webp",
-    
+    "lovable-uploads/Stroom.webp",
+    "lovable-uploads/Client 2.jpg",
+    "lovable-uploads/client 3.png",
+    "lovable-uploads/client  4.png",
+    "lovable-uploads/client 5.png",
+    "lovable-uploads/client 6.jpeg",
+    "lovable-uploads/client 7.jpeg",
+    "lovable-uploads/client 8.webp",
+    "lovable-uploads/client 9.png",
+    "lovable-uploads/client 10.png",
+    "lovable-uploads/client 11.webp",
+    "lovable-uploads/client 12.png",
+    "lovable-uploads/client 13.png",
+    "lovable-uploads/client 14.png",
+    "lovable-uploads/client 15.png",
+    "lovable-uploads/logo16.webp",
+
   ];
 
   return (

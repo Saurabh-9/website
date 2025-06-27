@@ -11,14 +11,14 @@ const Testimonials = () => {
     name: "Megha Phull",
     position: "Founder",
     company: "Zealo Foods",
-    image: "src/components/Screenshot 2025-06-26 at 5.19.41 PM.png",
+    image: "lovable-uploads/Screenshot 2025-06-26 at 5.19.41 PM.png",
     content: "We collaborated closely with Mr. Dilip Malani at Beacon Global Foods to significantly extend the shelf life of our mithais. Thanks to their expertise, we achieved shelf lives of up to 4 months, all without adding preservatives or altering our packaging. This enhancement ensures our mithais remain fresh and delicious for an extended period. Beacon Global Foods is a reliable partner and I highly recommend their services.",
     rating: 5
   },
   {
     name: "STROOM TEAM",
     company: "Drips Foods Private Limited",
-    image: "src/components/Screenshot 2025-06-26 at 5.30.18 PM.png",
+    image: "lovable-uploads/Screenshot 2025-06-26 at 5.30.18 PM.png",
     content: "Working with Beacon Global Foods Consultancy has been a fantastic experience. They've enhanced our Stroom bars, improving taste and health benefits with their expertise in ingredient optimization. Additionally, their strategic guidance was key to the successful launch of our new nutrition bars. Their commitment to excellence makes them an invaluable partner. Highly recommend!",
     rating: 5
   },
@@ -26,7 +26,7 @@ const Testimonials = () => {
     name: "Srinivas Rao Cherukuri",
     position: "CEO",
     company: "ORILL FOODS PVT LTD",
-    image: "public/lovable-uploads/Screenshot 2025-06-26 at 5.21.34 PM.png",
+    image: "lovable-uploads/Screenshot 2025-06-26 at 5.21.34 PM.png",
     content: "Beacon Global Consultancy has been an indispensable partner for Orill Foods. Their expertise in formulation, cost optimization, and technology integration has propelled our projects to success. Their unwavering commitment makes them a valuable asset, and I highly recommend their services.",
     rating: 5
   },
@@ -34,7 +34,7 @@ const Testimonials = () => {
     name: "Hashinka Wickramaratne",
     position: "Director ",
     company: "Swift Aroma (Sri Lanka)",
-    image: "src/components/Screenshot 2025-06-26 at 5.22.27 PM.png",
+    image: "lovable-uploads/Screenshot 2025-06-26 at 5.22.27 PM.png",
     content: "We recently worked with Beacon at Swift Aroma Pvt Limited, and they exceeded our expectations. Their professionalism, attention to detail, and innovative solutions made a significant impact on our operations. Beacon’s team understood our specific needs and delivered tailored solutions that added real value. We highly recommend them to any company seeking strategic support and expert consultancy, as their commitment to excellence is clear in everything they do.",
     rating: 5
   },
@@ -42,7 +42,7 @@ const Testimonials = () => {
     name: "Kapil Kumar",
     position: "Co-Founder",
     company: "Liquii Beverages Pvt Ltd",
-    image: "src/components/Screenshot 2025-06-26 at 5.32.17 PM.png",
+    image: "lovable-uploads/Screenshot 2025-06-26 at 5.32.17 PM.png",
     content: "Beacon has been our partner since day one, guiding us from product development to commercialization. Their expertise and support have been instrumental in turning our vision into reality. With their deep industry knowledge and hands-on approach, we were able to navigate every challenge confidently and launch a successful, high-quality product.",
     rating: 5
   },
@@ -50,7 +50,7 @@ const Testimonials = () => {
     name: "Ankur Aggarwal",
     position: "CEO & Director",
     company: "Punjab Agriventures Ltd",
-    image: "public/lovable-uploads/Screenshot 2025-06-26 at 5.24.22 PM.png",
+    image: "lovable-uploads/Screenshot 2025-06-26 at 5.24.22 PM.png",
     content: "Bonita's dedication and expertise at Beacon Global Food Consultancy are unparalleled. Her support structure and efficient turnaround times have been invaluable for Punjab Agriventures Ltd.",
      rating: 5
   },
@@ -58,13 +58,13 @@ const Testimonials = () => {
     name: "Ishaan Bhandari",
     position: "CEO and Co-Founder",
     company: "Mizala Foods",
-    image: "src/components/Screenshot 2025-06-26 at 5.27.35 PM.png",
+    image: "lovable-uploads/Screenshot 2025-06-26 at 5.27.35 PM.png",
     content: "Working with Beacon Global Food Consultancy has been transformative for Mizala Foods. Their expert guidance on seasoning formulation and product development propelled us to new heights. Wishing Beacon continued success; their consultancy is unmatched.",
      rating: 5
   },{
     company: "Pran Foods Ltd",
     location: "Bangladesh",
-    image: "src/components/Screenshot 2025-06-26 at 5.28.10 PM.png",
+    image: "lovable-uploads/Screenshot 2025-06-26 at 5.28.10 PM.png",
     content: "We highly value Beacon's role in swiftly developing our R&D samples. Their prompt response to our inquiries has made our collaboration a pleasure. Beacon's expertise in developing instant teas, coupled with cost-effective solutions and vendor connections, has been instrumental in our success.",
       rating: 5
   },
@@ -72,14 +72,14 @@ const Testimonials = () => {
     name: "Prashant Kaushal",
     position: "Director",
     company: "Mosha Food & Beverages Pvt Ltd",
-    image: "src/components/Screenshot 2025-06-26 at 5.28.50 PM.png",
+    image: "lovable-uploads/Screenshot 2025-06-26 at 5.28.50 PM.png",
     content: "I'm delighted with Beacon Global Food Consultancy's support throughout our product development. Their expertise in product selection and formulation has been invaluable. Thanks to Beacon, we're launching our first food product this month. I highly recommend Beacon's services to anyone in the food industry.",
      rating: 5
   },{
     name: "Jeetu Mayani",
     position: "Director",
     company: " Nasanta Food & Drink Pvt Ltd",
-    image: "src/components/Screenshot 2025-06-26 at 5.29.34 PM.png",
+    image: "lovable-uploads/Screenshot 2025-06-26 at 5.29.34 PM.png",
     content: "Beacon Global Food Consultancy has been incredibly helpful, knowledgeable, and adaptable in our collaboration. Their expertise in new product development, particularly in sauces and seasoning, has been invaluable. We eagerly anticipate future business endeavors with Beacon",
     rating: 5
   }

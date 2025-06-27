@@ -8,35 +8,35 @@ import { Dialog } from '@/components/ui/dialog';
 const serviceCards = [
 	{
 		title: 'IDEATION',
-		image: 'src/components/ideation.png', // brainstorming
+		image: 'lovable-uploads/ideation.png', // brainstorming
 		description:
 			'From understanding consumer demand to competitive landscape analysis, we help you conceptualize and innovate.',
 		link: '#', // Update link as needed
 	},
 	{
 		title: 'PRODUCT DEVELOPMENT AND PACKAGING',
-		image: 'public/lovable-uploads/Pachaging.png', // pasta/product
+		image: 'lovable-uploads/Pachaging.png', // pasta/product
 		description:
 			'Our team specializes in new product development, reformulation, and packaging, ensuring quality and market readiness.',
 		link: '#',
 	},
 	{
 		title: 'PLANT SETUP AND FULL-SCALE COMMERCIALIZATION',
-		image: 'public/lovable-uploads/Plant Setuo.png', // factory/facility
+		image: 'lovable-uploads/Plant Setuo.png', // factory/facility
 		description:
 			'Whether it\'s copacker selection or plant design, we provide end-to-end support for your manufacturing needs.',
 		link: '#',
 	},
 	{
 		title: 'FOOD SAFETY, QUALITY AND REGULATIONS',
-		image: 'public/lovable-uploads/Quality.png', // food scientist
+		image: 'lovable-uploads/Quality.png', // food scientist
 		description:
 			'Assuring compliance with the highest standards and regulations for safe, quality food production.',
 		link: '#',
 	},
 	{
 		title: 'LABELLING, LICENSING AND CERTIFICATION',
-		image: 'public/lovable-uploads/Labelling.png', // nutrition label
+		image: 'lovable-uploads/Labelling.png', // nutrition label
 		description:
 			'Expertise in product labelling, licensing, and regulatory certification to launch and scale with confidence.',
 		link: '#',
@@ -115,7 +115,7 @@ const Services = () => {
 									&times;
 								</button>
 								<img
-									src="public/lovable-uploads/ideation 2.jpeg"
+									src="lovable-uploads/ideation 2.jpeg"
 									alt="Ideation"
 									className="w-full h-48 object-cover rounded-xl mb-6"
 								/>
@@ -149,7 +149,7 @@ const Services = () => {
 									&times;
 								</button>
 								<img
-									src="public/lovable-uploads/product 2.webp"
+									src="lovable-uploads/product 2.webp"
 									alt="Product Development and Packaging"
 									className="w-full h-48 object-cover rounded-xl mb-6"
 								/>
@@ -185,7 +185,7 @@ const Services = () => {
 									&times;
 								</button>
 								<img
-									src="public/lovable-uploads/fulls scale2.jpg"
+									src="lovable-uploads/fulls scale2.jpg"
 									alt="Plant Setup and Full-Scale Commercialization"
 									className="w-full h-48 object-cover rounded-xl mb-6"
 								/>
@@ -219,7 +219,7 @@ const Services = () => {
 									&times;
 								</button>
 								<img
-									src="public/lovable-uploads/food 2.jpg"
+									src="lovable-uploads/food 2.jpg"
 									alt="Food Safety, Quality and Regulations"
 									className="w-full h-48 object-cover rounded-xl mb-6"
 								/>
@@ -252,7 +252,7 @@ const Services = () => {
 									&times;
 								</button>
 								<img
-									src="public/lovable-uploads/lebelling 2.avif"
+									src="lovable-uploads/lebelling 2.avif"
 									alt="Labelling, Licensing and Certification"
 									className="w-full h-48 object-cover rounded-xl mb-6"
 								/>

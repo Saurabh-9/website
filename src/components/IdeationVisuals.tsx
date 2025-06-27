@@ -3,7 +3,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { ClipboardList, Users, BarChart2, Layers, FlaskConical, CheckCircle, Lightbulb, Rocket, Search, TrendingUp } from "lucide-react";
-import IdeationVisuals from "@/components/IdeationVisuals";
 
 const ideationVisual = "/lovable-uploads/ideation 2.jpeg";
 
@@ -101,7 +100,7 @@ const IdeationPage = () => {
         {/* Visual Gallery */}
         <div className="max-w-6xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold text-center mb-8 text-beacon-green-700">Ideation in Action</h2>
-          <IdeationVisuals />
+          {/* <IdeationVisuals /> */}
         </div>
       </main>
       <Footer />
