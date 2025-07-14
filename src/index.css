@@ -93,6 +93,13 @@
 
   body {
     @apply bg-background text-foreground font-inter;
+    overflow-y: scroll;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+  }
+  body::-webkit-scrollbar {
+    width: 0 !important;
+    display: hidden; /* Chrome, Safari, Opera */
   }
 
   html {
@@ -203,7 +210,7 @@
     100% { transform: translateX(-100%); }
   }
   .animate-brand-carousel {
-    animation: brand-carousel 30s linear infinite;
+    animation: brand-carousel 12s linear infinite;
     will-change: transform;
   }
 
@@ -330,4 +337,13 @@
 }
 .entrance-fade {
   animation: fade-in 0.5s ease-out forwards;
+}
+.bg-image-fix {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  image-rendering: auto;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }

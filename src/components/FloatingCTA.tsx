@@ -33,13 +33,13 @@ const FloatingCTA = () => {
       icon: Phone,
       label: "Call Us",
       action: () => window.open('tel:+1-555-0123'),
-      color: "bg-beacon-green-500 hover:bg-beacon-green-600"
+      color: "bg-[#070432] hover:bg-[#1a1740] text-[#FFA500]"
     },
     {
       icon: MessageCircle,
       label: "Get Quote",
       action: scrollToContact,
-      color: "bg-beacon-gold-500 hover:bg-beacon-gold-600"
+      color: "bg-[#FFA500] hover:bg-[#FFD966] text-[#070432]"
     },
     {
       icon: Users,

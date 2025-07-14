@@ -11,8 +11,10 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import Team from '@/components/Team';
 import Clients from '@/components/Clients';
 import Industries from '@/components/Industries';
-import ConsumerInnovation from "@/components/ConsumerInnovation";
 import Chatbot from "@/components/Chatbot";
+import TeamAOS from '@/components/TeamAOS';
+import ParallaxSection from '@/components/ParallaxSection';
+// import WhyChooseUs from '@/components/WhyChooseUs';
 
 const Index = () => {
   useScrollAnimation();
@@ -35,12 +37,19 @@ const Index = () => {
       <Header />
       <main>
         <Hero />
+     
         <About />
+        {/* <WhyChooseUs /> */}
+        <ParallaxSection backgroundImage="/lovable-uploads/lab.jpg">
+          <div className="text-center text-white py-16" data-aos="fade-in">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Lab-Driven Innovation</h2>
+            <p className="text-lg md:text-xl max-w-2xl mx-auto">Our state-of-the-art labs and expert team ensure every product meets the highest standards of safety and quality.</p>
+          </div>
+        </ParallaxSection>
+        <TeamAOS />
         <Services />
-        <ConsumerInnovation />
         <Industries />
         <CFTRICollaboration />
-        <Team />
         <Clients />
         <Testimonials />
         {/* CTA instead of Contact section */}

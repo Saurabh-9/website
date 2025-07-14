@@ -69,7 +69,7 @@ const IdeationPage = () => {
           </div>
           {/* Right content */}
           <div className="md:w-1/2 w-full flex flex-col justify-center p-10 bg-white">
-            <h1 className="text-4xl md:text-5xl font-extrabold text-beacon-green-700 mb-6 leading-tight animate-fade-in-up">IDEATION</h1>
+            <h1 className="text-4xl md:text-5xl font-extrabold text-[#FFA500] mb-6 leading-tight animate-fade-in-up">IDEATION</h1>
             <p className="text-lg md:text-xl text-gray-700 mb-8 animate-fade-in-up">From understanding consumer demand to competitive landscape analysis, we help you conceptualize and innovate.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {ideationCards.map((card, idx) => (
@@ -77,7 +77,7 @@ const IdeationPage = () => {
                   key={idx}
                   className="bg-white rounded-xl shadow-lg p-8 flex flex-col items-center text-center animate-on-scroll hover:scale-105 transition-transform duration-300"
                 >
-                  <div className="text-lg font-semibold text-beacon-green-700 animate-on-scroll mt-2">{card.text}</div>
+                  <div className="text-lg font-semibold text-[#FFA500] animate-on-scroll mt-2">{card.text}</div>
                 </div>
               ))}
             </div>
@@ -85,12 +85,12 @@ const IdeationPage = () => {
         </div>
         {/* Our Ideation Process Stepper */}
         <div className="max-w-5xl mx-auto mt-16 mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-8 text-beacon-green-700">Our Ideation Process</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-8 text-[#FFA500]">Our Ideation Process</h2>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {processSteps.map((step, idx) => (
               <div key={idx} className="bg-white rounded-2xl shadow-lg p-8 flex flex-col items-center text-center animate-on-scroll animate-scale-in hover:scale-105 transition-transform">
                 {step.icon}
-                <div className="font-semibold text-lg mb-2 text-beacon-green-700">{step.title}</div>
+                <div className="font-semibold text-lg mb-2 text-[#FFA500]">{step.title}</div>
                 <div className="text-gray-500 text-sm">{step.desc}</div>
                 {idx < processSteps.length - 1 && (
                   <div className="hidden md:block absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-1/2 w-8 h-1 bg-beacon-gold-400 rounded-full" />

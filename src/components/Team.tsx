@@ -1,8 +1,12 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Linkedin } from 'lucide-react';
 
 const Team = () => {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
   const teamMembers = [
     {
       id: 1,
@@ -28,7 +32,7 @@ const Team = () => {
       name: "Dr. Harshul Vora",
       role: "Chief Innovation Officer",
       bio: "Steering innovation at Beacon Global Foods, Dr. Vora brings deep research expertise and global insights to unlock new market possibilities.",
-      image: "/lovable-uploads/Screenshot2025-06-26at11.43.44AM.png",
+      image: "/lovable-uploads/13b0f033-f86a-439c-b1ef-ec5ab9a0ff0f.png",
       linkedin: "https://www.linkedin.com/in/dr-harshul-vora-bb11549/?originalSubdomain=au",
       email: "harshul@beaconglobalfoods.com"
     },
@@ -44,7 +48,7 @@ const Team = () => {
   ];
 
   return (
-    <section id="team" className="section-padding bg-gray-50">
+    <section id="team" className="section-padding bg-white min-h-screen pt-56">
       <div className="container-custom">
         <div className="text-center mb-16 animate-on-scroll">
           <h2 className="text-4xl font-bold mb-6">
@@ -56,12 +60,12 @@ const Team = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="flex flex-row flex-wrap justify-center items-stretch gap-x-10 gap-y-12">
           {teamMembers.map((member, index) => (
             <Card
               key={member.id}
               className="group hover-lift animate-on-scroll bg-white border-0 shadow-lg overflow-hidden"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              style={{ animationDelay: `${index * 0.1}s`, width: '260px', minHeight: '420px' }}
             >
               <div className="relative overflow-hidden bg-gray-100 flex items-center justify-center" style={{ height: "16rem" }}>
                 <img

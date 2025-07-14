@@ -15,6 +15,9 @@ import ServicePlantSetup from "./pages/services/plant-setup-full-scale";
 import ServiceFoodSafety from "./pages/services/food-safety-quality";
 import ServiceLabellingLicensing from "./pages/services/labelling-licensing";
 import IdeationPage from "./pages/Ideation";
+import Blog from './pages/Blog';
+import BlogDetail from './pages/BlogDetail';
+import TeamPage from './pages/Team';
 
 const queryClient = new QueryClient();
 
@@ -37,6 +40,9 @@ function App() {
             <Route path="/services/plant-setup-full-scale" element={<ServicePlantSetup />} />
             <Route path="/services/food-safety-quality" element={<ServiceFoodSafety />} />
             <Route path="/services/labelling-licensing" element={<ServiceLabellingLicensing />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:id" element={<BlogDetail />} />
+            <Route path="/team" element={<TeamPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </TooltipProvider>

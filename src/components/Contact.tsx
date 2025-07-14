@@ -5,6 +5,8 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
+import emailjs from '@emailjs/browser';
+import { EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY } from '@/lib/emailjsConfig';
 
 const Contact = () => {
   const { toast } = useToast();
@@ -17,6 +19,7 @@ const Contact = () => {
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sent, setSent] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -29,23 +32,30 @@ const Contact = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-
-    // Prepare mailto link
-    const subject = encodeURIComponent(formData.subject || 'Contact Form Submission');
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\n` +
-      `Email: ${formData.email}\n` +
-      `Company: ${formData.company}\n` +
-      `Phone: ${formData.phone}\n` +
-      `Message: ${formData.message}`
-    );
-    window.location.href = `mailto:info@beaconglobalfood.com?subject=${subject}&body=${body}`;
-
+    setSent(false);
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+        },
+        EMAILJS_PUBLIC_KEY
+      );
+      setSent(true);
+      toast({ title: 'Message Sent!', description: 'Thank you for contacting us. We will get back to you soon.' });
+      setFormData({ name: '', email: '', company: '', phone: '', subject: '', message: '' });
+    } catch (error) {
+      toast({ title: 'Error', description: 'Failed to send message. Please try again later.', variant: 'destructive' });
+    }
     setIsSubmitting(false);
   };
 
   return (
-    <section id="contact" className="section-padding animate-on-scroll">
+    <section id="contact" className="section-padding animate-on-scroll" data-aos="fade-up" data-aos-delay="100" data-aos-duration="900" data-aos-easing="ease-in-out">
       <div className="container-custom">
         {/* Office Locations Block - Two Column Layout */}
         <div className="w-full flex flex-col md:flex-row gap-10 md:gap-24 justify-center mb-12 animate-on-scroll">
@@ -106,13 +116,13 @@ const Contact = () => {
         </div>
         {/* Header and Contact Form remain unchanged */}
         <div className="text-center mb-16 animate-on-scroll">
-          <span className="text-beacon-green-600 font-semibold text-sm uppercase tracking-wide">
+          <span className="text-[#FFA500] font-semibold text-sm uppercase tracking-wide">
             Get In Touch
           </span>
           <h2 className="text-4xl md:text-5xl font-bold mt-2 mb-6">
             Ready to <span className="gradient-text">Partner</span> With Us?
           </h2>
-          <p className="text-gray-600 text-lg max-w-3xl mx-auto">
+          <p className="font-sans text-[18px] text-[#4B5563] bg-transparent mb-4" style={{ fontFamily: 'Inter, sans-serif', backgroundColor: 'rgba(0,0,0,0)' }}>
             Let's discuss how Beacon Global Foods can optimize your supply chain and 
             elevate your food service operations. Get in touch today for a consultation.
           </p>
@@ -224,7 +234,7 @@ const Contact = () => {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full btn-primary group"
+                  className="w-full bg-[#FFA500] text-[#070432] font-semibold rounded-xl py-3 shadow hover:bg-[#ffb733] transition-colors duration-200 group"
                 >
                   {isSubmitting ? (
                     <>
@@ -238,7 +248,9 @@ const Contact = () => {
                     </>
                   )}
                 </Button>
-
+                {sent && (
+                  <div className="text-green-600 text-center font-semibold mt-2">Message Sent!</div>
+                )}
                 <p className="text-sm text-gray-500 text-center">
                   * Required fields. We'll respond within 24 hours.
                 </p>

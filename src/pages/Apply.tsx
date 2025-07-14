@@ -97,7 +97,7 @@ const Apply = () => {
       <Header />
       
       {/* Hero Section */}
-      <section className="pt-20 pb-16 bg-gradient-to-r from-beacon-green-50 to-beacon-gold-50">
+      <section className="pt-20 pb-16 bg-gradient-to-r from-[#FFF8E7] to-[#FFD580]">
         <div className="container-custom">
           <div className="text-center animate-on-scroll">
             <h1 className="text-4xl md:text-6xl font-bold mb-6">
@@ -126,7 +126,7 @@ const Apply = () => {
                 <CardHeader className="cursor-pointer" onClick={() => setExpandedJob(expandedJob === job.id ? null : job.id)}>
                   <div className="flex justify-between items-start">
                     <div className="flex-1">
-                      <CardTitle className="text-xl text-beacon-green-700">{job.title}</CardTitle>
+                      <CardTitle className="text-xl text-[#FFA500]">{job.title}</CardTitle>
                       <CardDescription className="mt-2">{job.description}</CardDescription>
                       <div className="flex flex-wrap gap-4 mt-4 text-sm text-gray-600">
                         <div className="flex items-center space-x-1">

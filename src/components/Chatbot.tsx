@@ -158,23 +158,23 @@ const Chatbot: React.FC = () => {
             <Button
               size="icon"
               variant="secondary"
-              className="rounded-full shadow-2xl bg-beacon-green-600 hover:bg-beacon-green-700 text-white w-16 h-16 border-4 border-white/80"
+              className="rounded-full shadow-2xl bg-[#FFA500] hover:bg-[#ffb733] text-[#070432] w-16 h-16 border-4 border-white/80"
               aria-label="Open chatbot"
-              style={{ boxShadow: "0 8px 32px 0 rgba(34,197,94,0.18)" }}
+              style={{ boxShadow: "0 8px 32px 0 rgba(255,165,0,0.18)" }}
             >
               <Bot className="w-8 h-8" />
             </Button>
           </DialogTrigger>
-          <DialogContent className="p-0 max-w-[98vw] w-[500px] rounded-3xl shadow-2xl border-0 bg-gradient-to-br from-white via-beacon-green-50 to-beacon-gold-50">
-            <DialogHeader className="border-b border-gray-100 px-8 py-6 bg-beacon-green-600 rounded-t-3xl">
+          <DialogContent className="p-0 max-w-[98vw] w-[500px] rounded-3xl shadow-2xl border-0 bg-gradient-to-br from-white via-[#FFF8E7] to-[#FFD580]">
+            <DialogHeader className="border-b border-gray-100 px-8 py-6 bg-[#FFA500] rounded-t-3xl">
               <DialogTitle>
                 <span className="flex items-center gap-2 text-white text-xl font-bold">
-                  <Bot className="w-7 h-7 text-beacon-gold-300" /> Beacon Chat Support
+                  <Bot className="w-7 h-7 text-[#FFD580]" /> Beacon Chat Support
                 </span>
-                <span className="block text-sm text-beacon-gold-100 mt-1 font-normal">For FAQs & Inquiries about Beacon</span>
+                <span className="block text-sm text-[#FFF8E7] mt-1 font-normal">For FAQs & Inquiries about Beacon</span>
               </DialogTitle>
             </DialogHeader>
-            <div className="flex flex-col h-[600px] bg-gradient-to-br from-white via-beacon-green-50 to-beacon-gold-50 rounded-b-3xl">
+            <div className="flex flex-col h-[600px] bg-gradient-to-br from-white via-[#FFF8E7] to-[#FFD580] rounded-b-3xl">
               <div
                 ref={messagesRef}
                 className="flex-1 px-8 py-6 overflow-y-auto space-y-4 custom-scrollbar"
@@ -189,15 +189,14 @@ const Chatbot: React.FC = () => {
                   >
                     <span
                       className={`px-4 py-2 rounded-2xl max-w-[80%] text-sm shadow-lg transition-all duration-200
-                        ${
-                          m.sender === "user"
-                            ? "bg-beacon-green-500 text-white rounded-br-3xl rounded-tl-3xl"
-                            : "bg-white/90 text-gray-900 border border-beacon-green-100 rounded-bl-3xl rounded-tr-3xl"
+                        ${m.sender === "user"
+                          ? "bg-[#FFA500] text-white rounded-br-3xl rounded-tl-3xl"
+                          : "bg-white/90 text-gray-900 border border-[#FFD580] rounded-bl-3xl rounded-tr-3xl"
                         }`}
                       style={{
                         boxShadow:
                           m.sender === "user"
-                            ? "0 2px 12px 0 rgba(34,197,94,0.10)"
+                            ? "0 2px 12px 0 rgba(255,165,0,0.10)"
                             : "0 2px 8px 0 rgba(212,163,115,0.08)",
                       }}
                     >
@@ -207,8 +206,8 @@ const Chatbot: React.FC = () => {
                 ))}
                 {loading && (
                   <div className="flex justify-start">
-                    <span className="px-4 py-2 rounded-2xl max-w-[80%] text-sm bg-white/90 text-gray-900 shadow flex items-center gap-2 border border-beacon-green-100 animate-pulse">
-                      <Loader2 className="animate-spin w-4 h-4 mr-2 text-beacon-green-500" />{" "}
+                    <span className="px-4 py-2 rounded-2xl max-w-[80%] text-sm bg-white/90 text-gray-900 shadow flex items-center gap-2 border border-[#FFD580] animate-pulse">
+                      <Loader2 className="animate-spin w-4 h-4 mr-2 text-[#FFA500]" />{" "}
                       Beacon is typing...
                     </span>
                   </div>
@@ -216,12 +215,12 @@ const Chatbot: React.FC = () => {
                 {/* Enhanced: Show categories and options at the top or after hi/hello */}
                 {showInitialOptions && (
                   <div className="my-4">
-                    <div className="mb-1 font-semibold text-beacon-green-700 text-sm">Choose a category:</div>
+                    <div className="mb-1 font-semibold text-[#FFA500] text-sm">Choose a category:</div>
                     <div className="flex flex-wrap gap-2 mb-2">
                       {CATEGORIES.map((cat) => (
                         <button
                           key={cat.name}
-                          className={`px-3 py-1 rounded-lg border text-xs font-medium shadow-sm transition ${selectedCategory === cat.name ? 'bg-beacon-green-600 text-white border-beacon-green-700' : 'bg-beacon-gold-100 text-beacon-green-900 border-beacon-gold-200 hover:bg-beacon-gold-200'}`}
+                          className={`px-3 py-1 rounded-lg border text-xs font-medium shadow-sm transition ${selectedCategory === cat.name ? 'bg-[#FFA500] text-white border-[#FFA500]' : 'bg-[#FFF8E7] text-[#070432] border-[#FFD580] hover:bg-[#FFD580]'}`}
                           onClick={() => setSelectedCategory(cat.name)}
                         >
                           {cat.name}
@@ -233,7 +232,7 @@ const Chatbot: React.FC = () => {
                         {CATEGORIES.find((c) => c.name === selectedCategory)?.options.map((opt, i) => (
                           <button
                             key={i}
-                            className="px-3 py-1 rounded-lg bg-beacon-green-50 text-beacon-green-900 hover:bg-beacon-green-100 transition text-xs font-medium shadow-sm border border-beacon-green-200"
+                            className="px-3 py-1 rounded-lg bg-[#FFF8E7] text-[#070432] hover:bg-[#FFD580] transition text-xs font-medium shadow-sm border border-[#FFD580]"
                             onClick={() => { setInput(opt); setShowInitialOptions(false); }}
                           >
                             {opt}
@@ -254,7 +253,7 @@ const Chatbot: React.FC = () => {
                     loading ? "Waiting for reply..." : "Type your question..."
                   }
                   disabled={loading}
-                  className="flex-1 px-4 py-2 rounded-lg border border-beacon-green-200 focus:outline-none focus:ring-2 focus:ring-beacon-green-500 bg-beacon-green-50 text-gray-900 placeholder:text-gray-400 shadow-sm transition-all duration-200"
+                  className="flex-1 px-4 py-2 rounded-lg border border-[#FFD580] focus:outline-none focus:ring-2 focus:ring-[#FFA500] bg-[#FFF8E7] text-gray-900 placeholder:text-gray-400 shadow-sm transition-all duration-200"
                   autoFocus
                 />
                 <Button
@@ -263,21 +262,21 @@ const Chatbot: React.FC = () => {
                   size="icon"
                   onClick={handleSend}
                   disabled={!input.trim() || loading}
-                  className="bg-beacon-green-600 hover:bg-beacon-green-700 text-white shadow-md"
+                  className="bg-[#FFA500] hover:bg-[#ffb733] text-[#070432] shadow-md"
                   aria-label="Send message"
                 >
                   <Send className="w-5 h-5" />
                 </Button>
               </div>
-              <div className="border-t border-gray-100 bg-gradient-to-r from-beacon-green-50 to-beacon-gold-50 px-6 py-2 text-xs text-gray-600 rounded-b-3xl">
-                <div className="mb-1 font-semibold text-beacon-green-700">
+              <div className="border-t border-gray-100 bg-gradient-to-r from-[#FFF8E7] to-[#FFD580] px-6 py-2 text-xs text-gray-600 rounded-b-3xl">
+                <div className="mb-1 font-semibold text-[#FFA500]">
                   Quick FAQs:
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {FAQS.map((faq, i) => (
                     <button
                       key={i}
-                      className="px-3 py-1 rounded-lg bg-beacon-gold-100 text-beacon-green-900 hover:bg-beacon-gold-200 transition text-xs font-medium shadow-sm border border-beacon-gold-200"
+                      className="px-3 py-1 rounded-lg bg-[#FFD580] text-[#070432] hover:bg-[#ffb733] transition text-xs font-medium shadow-sm border border-[#FFD580]"
                       onClick={() => setInput(faq.q)}
                     >
                       {faq.q}

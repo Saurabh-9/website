@@ -1,4 +1,3 @@
-
 import { useEffect } from 'react';
 
 export const useScrollAnimation = () => {
@@ -17,7 +16,11 @@ export const useScrollAnimation = () => {
     }, observerOptions);
 
     const animatedElements = document.querySelectorAll('.animate-on-scroll');
-    animatedElements.forEach((el) => observer.observe(el));
+    // Ensure all elements are visible on mount
+    animatedElements.forEach((el) => {
+      el.classList.add('visible');
+      observer.observe(el);
+    });
 
     return () => {
       animatedElements.forEach((el) => observer.unobserve(el));

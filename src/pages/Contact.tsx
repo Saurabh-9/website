@@ -23,9 +23,9 @@ const ContactPage = () => {
       <Header />
       <main key={location.pathname} className="min-h-screen bg-white pt-24 pb-16">
         {/* Hero Banner with Overlay Text */}
-        <div className="relative w-full h-[340px] md:h-[440px] flex items-center justify-center mb-10 animate-on-scroll overflow-hidden rounded-2xl shadow-lg">
+        <div className="relative w-full h-[340px] md:h-[440px] flex items-center justify-center mb-10 animate-on-scroll overflow-hidden rounded-2xl shadow-lg" style={{ boxShadow: '0 8px 32px 0 rgba(37,211,102,0.18)' }}>
           <img
-            src="/lovable-uploads/Hero2.png" // Use a different, visually appealing image
+            src="/lovable-uploads/contactus.jpg" // Use a different, visually appealing image
             alt="Contact our team"
             className="absolute inset-0 w-full h-full object-cover object-center z-0"
             style={{ filter: "brightness(0.55)" }}
@@ -37,7 +37,7 @@ const ContactPage = () => {
             </p>
           </div>
         </div>
-        <div className="animate-on-scroll">
+        <div className="animate-on-scroll" style={{ boxShadow: '0 8px 32px 0 rgba(37,211,102,0.18)' }}>
           <Contact />
         </div>
       </main>

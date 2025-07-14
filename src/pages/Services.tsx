@@ -1,10 +1,13 @@
 import React from "react";
 import Services from "../components/Services";
 import Logo from "../components/Logo";
+import SectionScrollCards from "../components/SectionScrollCards";
+import Header from "../components/Header";
 
 const ServicesPage = () => {
   return (
     <>
+      <Header />
       <div className="flex flex-col items-start mt-8 mb-4 animate-on-scroll ml-8">
         <div className="flex items-center gap-4">
           <div>
@@ -18,6 +21,7 @@ const ServicesPage = () => {
         </div>
       </div>
       <Logo />
+      <SectionScrollCards />
       <Services />
     </>
   );

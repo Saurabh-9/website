@@ -1,6 +1,10 @@
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Star } from 'lucide-react';
+import ScrollFadeIn from '@/components/ScrollFadeIn';
+import { motion } from 'framer-motion';
+
+const navy = '#070432';
+const amber = '#FFA500';
 
 const Clients = () => {
   // Array of 18 brand logo image paths
@@ -25,33 +29,38 @@ const Clients = () => {
   ];
 
   return (
-    <section id="clients" className="section-padding">
+    <section id="clients" className="section-padding" data-aos="fade-up" data-aos-delay="100" data-aos-duration="900" data-aos-easing="ease-in-out">
       <div className="container-custom">
         {/* Section Heading */}
-        <div className="text-center mb-16 animate-on-scroll animate-scale-in">
-          <h2 className="text-4xl font-bold mb-6">
-            Trusted by <span className="gradient-text">Leading Brands</span>
-          </h2>
-          <p className="text-gray-600 text-lg max-w-3xl mx-auto mb-12">
-            We're proud to serve diverse clients across India, from retail chains to restaurants, 
-            helping them achieve excellence in food distribution.
-          </p>
-        </div>
-
-        {/* Brand Logos Carousel - images only, no frames */}
-        <div className="overflow-x-hidden w-full mb-20">
-          <div className="whitespace-nowrap animate-brand-carousel flex items-center gap-8">
-            {brandLogos.map((logoSrc, idx) => (
-              <img
-                key={idx}
-                src={logoSrc}
-                alt={`Brand Logo ${idx + 1}`}
-                className="h-20 object-contain transition-all duration-300"
-                style={{ maxWidth: '180px' }}
-              />
-            ))}
+        <ScrollFadeIn y={40} duration={0.7}>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-6">
+              Trusted by <span style={{ color: amber }}>Leading Brands</span>
+            </h2>
+            <p className="text-gray-700 text-lg max-w-3xl mx-auto mb-12">
+              We're proud to serve diverse clients across India, from retail chains to restaurants,
+              helping them achieve excellence in food distribution.
+            </p>
           </div>
-        </div>
+        </ScrollFadeIn>
+        {/* Brand Logos Carousel - images only, no frames */}
+        <ScrollFadeIn y={30} duration={0.7}>
+          <div className="overflow-x-hidden w-full mb-20">
+            <div className="whitespace-nowrap flex items-center gap-8 animate-brand-carousel">
+              {brandLogos.map((logoSrc, idx) => (
+                <motion.img
+                  key={idx}
+                  src={logoSrc}
+                  alt={`Brand Logo ${idx + 1}`}
+                  className="h-20 object-contain transition-all duration-300 bg-white shadow-md"
+                  style={{ maxWidth: '180px' }}
+                  whileHover={{ scale: 1.12, boxShadow: `0 0 0 4px ${amber}33, 0 8px 32px 0 ${navy}22` }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                />
+              ))}
+            </div>
+          </div>
+        </ScrollFadeIn>
       </div>
     </section>
   );

@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Phone, Mail } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { useNavigate, useLocation } from 'react-router-dom';
-import Logo from "./Logo";
+import Logo from './Logo';
+import { motion } from 'framer-motion';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -57,6 +57,7 @@ const Header = () => {
     { label: 'About', href: '/about', isPage: true },
     { label: 'Services', href: 'services' },
     { label: 'Team', href: 'team' },
+    { label: 'Blog', href: '/blog', isPage: true }, // Added Blog link
     { label: 'Contact', href: '/contact', isPage: true },
   ];
 
@@ -74,7 +75,7 @@ const Header = () => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
+        isScrolled || location.pathname.startsWith('/blog') || location.pathname.startsWith('/team') || location.pathname.startsWith('/contact')
           ? 'bg-white/95 backdrop-blur-md shadow-lg'
           : 'bg-transparent'
       }`}
@@ -82,60 +83,60 @@ const Header = () => {
       <div className="container-custom">
         <nav className="flex items-center justify-between py-4">
           {/* Logo aligned left */}
-          <div className="flex items-center space-x-3 cursor-pointer mr-auto" onClick={() => navigate('/')}> 
+          <div className="flex items-center space-x-3 cursor-pointer mr-auto min-w-0"
+            onClick={() => navigate('/')}
+          >
             <Logo />
           </div>
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-8 font-['Playfair_Display'] serif">
-            {navItems.map((item) =>
+            {navItems.map((item, idx) =>
               item.label === 'Services' ? (
                 <div
                   key={item.href}
                   className="relative"
-                  onMouseEnter={() => {
-                    clearTimeout(hideDropdownTimeout);
-                    setShowServices(true);
-                  }}
-                  onMouseLeave={() => {
-                    hideDropdownTimeout = setTimeout(() => setShowServices(false), 120);
-                  }}
+                  onMouseEnter={() => setShowServices(true)}
+                  onMouseLeave={() => setShowServices(false)}
+                  onFocus={() => setShowServices(true)}
+                  onBlur={() => setShowServices(false)}
                 >
-                  <button
-                    className="font-medium transition-colors duration-300 text-black hover:text-beacon-green-500"
+                  <motion.button
+                    className={`font-medium text-black transition-colors duration-300 hover:text-[#FFA500]`}
+                    whileHover={{ scale: 1.08, color: '#FFA500' }}
+                    whileTap={{ scale: 0.95 }}
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.05 * idx, type: 'spring', stiffness: 120 }}
                   >
-                    {item.label}
-                  </button>
-                  {dropdownVisible && (
-                    <div
-                      className="absolute left-0 top-full mt-2 w-64 bg-white rounded-xl shadow-xl border border-gray-200 z-50 py-2 animate-fade-in"
-                      onMouseEnter={() => {
-                        clearTimeout(hideDropdownTimeout);
-                        setDropdownHover(true);
-                      }}
-                      onMouseLeave={() => {
-                        setDropdownHover(false);
-                        hideDropdownTimeout = setTimeout(() => setShowServices(false), 120);
-                      }}
+                    Services
+                  </motion.button>
+                  {showServices && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 10 }}
+                      className="absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-gray-200 z-50"
+                      onMouseEnter={() => setShowServices(true)}
+                      onMouseLeave={() => setShowServices(false)}
                     >
-                      {serviceDropdown.map((service) => (
-                        <button
-                          key={service.path}
-                          onClick={() => {
-                            setShowServices(false);
-                            setDropdownHover(false);
-                            navigate(service.path);
-                          }}
-                          className="block w-full text-left px-5 py-3 text-gray-800 hover:bg-beacon-green-50 hover:text-beacon-green-700 font-semibold transition-colors rounded-lg"
-                        >
-                          {service.label}
-                        </button>
-                      ))}
-                    </div>
+                      <ul className="py-2">
+                        {serviceDropdown.map((service) => (
+                          <li key={service.path}>
+                            <button
+                              className="block w-full text-left px-6 py-3 text-gray-900 hover:bg-[#FFA500]/10 hover:text-[#FFA500] font-medium transition-colors duration-200"
+                              onClick={() => navigate(service.path)}
+                            >
+                              {service.label}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
                   )}
                 </div>
               ) : (
-                <button
+                <motion.button
                   key={item.href}
                   onClick={() => {
                     if (item.isPage) {
@@ -144,22 +145,17 @@ const Header = () => {
                       scrollToSection(item.href);
                     }
                   }}
-                  className="font-medium transition-colors duration-300 text-black hover:text-beacon-green-500"
+                  className={`font-medium text-black transition-colors duration-300 hover:text-[#FFA500]`}
+                  whileHover={{ scale: 1.08, color: '#FFA500' }}
+                  whileTap={{ scale: 0.95 }}
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.05 * idx, type: 'spring', stiffness: 120 }}
                 >
                   {item.label}
-                </button>
+                </motion.button>
               )
             )}
-          </div>
-
-          {/* Get Quote button on desktop */}
-          <div className="hidden lg:flex ml-6">
-            <Button
-              onClick={() => scrollToSection('contact')}
-              className="btn-primary bg-[#fdbb32] text-black hover:bg-[#FFD966] border-none"
-            >
-              Get Quote
-            </Button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -189,7 +185,8 @@ const Header = () => {
                       scrollToSection(item.href);
                     }
                   }}
-                  className="block w-full text-left py-2 text-black font-medium hover:text-beacon-green-500 transition-colors"
+                  className={`block w-full text-left py-2 font-medium transition-colors duration-300 
+                    ${isScrolled ? 'text-black' : 'text-white'} hover:text-[#FFA500]`}
                 >
                   {item.label}
                 </button>
@@ -203,12 +200,6 @@ const Header = () => {
                   <span>info@beaconglobalfoods.com</span>
                 </a>
               </div>
-              <Button
-                onClick={() => scrollToSection('contact')}
-                className="btn-primary w-full mt-4 bg-[#fdbb32] text-black hover:bg-[#FFD966] border-none"
-              >
-                Get Quote
-              </Button>
             </div>
           </div>
         )}

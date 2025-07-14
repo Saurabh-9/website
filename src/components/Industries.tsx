@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useRef, useEffect } from "react";
 import { motion } from "framer-motion";
+import ScrollFadeIn from "./ScrollFadeIn";
 
 const industries = [
 	{
@@ -50,7 +51,7 @@ const industries = [
 	{
 		name: "Frozen / RTC / RTE",
 		desc: "Frozen foods, ready-to-cook, and ready-to-eat meals.",
-		image: "/lovable-uploads/Frozenwebp",
+		image: "/lovable-uploads/Frozen.webp",
 	},
 	{
 		name: "Dairy",
@@ -84,84 +85,114 @@ const industries = [
 	},
 ];
 
-const DURATION = 24; // seconds for one full loop (slower for more cards)
-
-function MarqueeAllIndustries() {
-	const CARD_WIDTH = 220; // px
-	const GAP = 24; // px
-	const marqueeItems = [...industries, ...industries]; // duplicate for seamless loop
-	const totalWidth = (CARD_WIDTH + GAP) * marqueeItems.length;
-	const halfWidth = totalWidth / 2;
-	return (
-		<div className="relative w-full h-[270px] overflow-x-hidden">
-			<motion.div
-				className="absolute top-0 left-0 flex gap-6"
-				style={{ width: totalWidth + "px" }}
-				animate={{
-					x: [-halfWidth, 0], // left to right
-				}}
-				transition={{
-					repeat: Infinity,
-					repeatType: "loop",
-					duration: 24,
-					ease: "linear",
-				}}
-				initial={{ x: -halfWidth }}
-			>
-				{marqueeItems.map((item, i) => (
-					<div
-						key={item.name + i}
-						className="bg-white rounded-2xl shadow-xl flex flex-col items-center p-4 text-center hover:scale-105 transition-transform duration-300 group cursor-pointer min-w-[220px] max-w-[220px]"
-						style={{ width: 220 }}
-					>
-						<img
-							src={item.image}
-							alt={item.name}
-							className="h-32 w-32 object-contain mb-2 drop-shadow-md"
-							loading="lazy"
-						/>
-						<div className="font-bold text-base mb-1 text-gray-900 group-hover:text-beacon-gold-700 transition-colors">
-							{item.name}
-						</div>
-						<div className="text-gray-500 text-sm leading-tight">
-							{item.desc}
-						</div>
-					</div>
-				))}
-			</motion.div>
-		</div>
-	);
-}
+const navy = "#070432";
+const amber = "#FFA500";
 
 const Industries: React.FC = () => {
+	const sectionRef = useRef<HTMLDivElement>(null);
+
+	// Scroll-based background transition
+	useEffect(() => {
+		const section = sectionRef.current;
+		if (!section) return;
+		const onScroll = () => {
+			const rect = section.getBoundingClientRect();
+			const windowHeight = window.innerHeight;
+			const start = windowHeight * 0.7;
+			const end = windowHeight * 0.2;
+			let progress = 0;
+			if (rect.top < start && rect.bottom > end) {
+				progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+			}
+			section.style.background = `linear-gradient(180deg, #f8f9fa ${100 - progress * 100}%, #fff ${progress * 100}%)`;
+		};
+		window.addEventListener("scroll", onScroll);
+		onScroll();
+		return () => window.removeEventListener("scroll", onScroll);
+	}, []);
+
+	// Show all 16 cards, 4 per row, 4 rows
+	const displayedIndustries = industries.slice(0, 16);
 	return (
 		<section
 			id="industries"
-			className="py-16 bg-gradient-to-br from-beacon-green-50 to-white"
+			ref={sectionRef}
+			className="py-16 transition-colors duration-700"
+			data-aos="fade-up"
+			data-aos-delay="100"
+			data-aos-duration="900"
+			data-aos-easing="ease-in-out"
 		>
 			<div className="container-custom">
-				<div className="text-center mb-12 animate-on-scroll">
-					<span className="text-beacon-green-600 font-semibold text-sm uppercase tracking-wide">
-						<motion.span
-							initial={{ x: -200 }}
-							animate={{ x: [ -200, 200, 0 ] }}
-							transition={{ duration: 2, ease: 'easeInOut' }}
-							style={{ display: 'inline-block' }}
+				<ScrollFadeIn y={40} duration={0.7}>
+					<div className="text-center mb-16">
+						<h2
+							className="text-4xl md:text-5xl font-bold mb-6"
+							style={{ color: navy }}
+							data-aos="fade-up"
+							data-aos-delay="120"
+							data-aos-duration="900"
+							data-aos-easing="ease-in-out"
 						>
 							Diverse Industry Expertise
-						</motion.span>
-					</span>
-					<h2 className="text-4xl md:text-5xl font-bold mt-2 mb-4">
-						Diverse Industry{" "}
-						<span className="gradient-text">Expertise</span>
-					</h2>
-					<p className="text-gray-600 text-lg max-w-2xl mx-auto">
-						We serve every major food sector with deep technical and market
-						knowledge.
-					</p>
+						</h2>
+						<p
+							className="text-lg max-w-3xl mx-auto mb-12"
+							style={{ color: amber }}
+							data-aos="fade-up"
+							data-aos-delay="180"
+							data-aos-duration="900"
+							data-aos-easing="ease-in-out"
+						>
+							Diverse Industry Expertise
+						</p>
+					</div>
+				</ScrollFadeIn>
+				{/* 4 cards per row, 4 rows, with animation */}
+				<div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-8 items-stretch">
+					{displayedIndustries.map((item, idx) => (
+						<motion.div
+							key={item.name}
+							className="flex flex-col items-center justify-between cursor-pointer group h-full"
+							initial={{ opacity: 0, y: 40 }}
+							whileInView={{ opacity: 1, y: 0 }}
+							viewport={{ once: false, amount: 0.3 }}
+							transition={{ duration: 0.5, delay: (idx % 4) * 0.08 + Math.floor(idx / 4) * 0.15, ease: 'easeInOut' }}
+							data-aos="zoom-in-up"
+							data-aos-delay={120 + idx * 60}
+							data-aos-duration="700"
+							data-aos-easing="ease-in-out"
+						>
+							<motion.div
+								className="w-full h-48 md:h-56 lg:h-60 overflow-hidden rounded-xl shadow-lg bg-white group-hover:shadow-2xl group-hover:scale-[1.06] group-hover:ring-2 group-hover:ring-[#FFA500] transition-all duration-200 flex"
+								whileHover={{ scale: 1.06, boxShadow: "0 8px 32px 0 #FFA50055, 0 2px 16px 0 #07043233" }}
+								transition={{ type: "spring", stiffness: 300, damping: 18 }}
+							>
+								<motion.img
+									src={item.image}
+									alt={item.name}
+									className="object-cover w-full h-full transition-transform duration-200 group-hover:scale-110"
+									whileHover={{ scale: 1.10 }}
+									whileInView={{ scale: 1 }}
+									loading="lazy"
+								/>
+							</motion.div>
+							<motion.div
+								className="font-semibold text-base text-gray-900 text-center mt-3"
+								initial={{ opacity: 0, y: 30 }}
+								whileInView={{ opacity: 1, y: 0 }}
+								viewport={{ once: false, amount: 0.3 }}
+								transition={{ duration: 0.5, delay: 0.1 + (idx % 4) * 0.08 + Math.floor(idx / 4) * 0.15, ease: 'easeInOut' }}
+								data-aos="fade-up"
+								data-aos-delay={180 + idx * 60}
+								data-aos-duration="700"
+								data-aos-easing="ease-in-out"
+							>
+								{item.name}
+							</motion.div>
+						</motion.div>
+					))}
 				</div>
-				{/* Single animated row with all cards */}
-				<MarqueeAllIndustries />
 			</div>
 		</section>
 	);
