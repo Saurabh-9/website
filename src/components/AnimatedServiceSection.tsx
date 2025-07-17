@@ -33,7 +33,7 @@ const services = [
 	{
 		title: "LABELLING, LICENSING AND CERTIFICATION",
 		desc: "Expert support for food labelling, licensing, and certification. Navigate regulatory requirements and launch with confidence in every market.",
-		img: "/lovable-uploads/ff.png",
+		img: "/lovable-uploads/label.jpg",
 		alt: "Food certification and regulatory compliance",
 		bg: "rgba(0,0,0,0.35)",
 	},
@@ -78,75 +78,80 @@ const AnimatedServiceSection = () => {
 	}, []);
 
 	return (
-		<div
-			ref={containerRef}
-			className="relative w-full"
-			style={{ height: `${services.length * 100}vh` }}
-		>
-			<section className="sticky top-0 h-screen w-full overflow-hidden">
+	   <div
+		   ref={containerRef}
+		   className="relative w-full"
+		   style={{ height: `${services.length * 90}vh` }}
+	   >
+		   <section className="sticky top-0 h-[90vh] w-full overflow-y-auto">
 				<AnimatePresence mode="wait">
-					<motion.img
-						key={services[currentIndex]?.img}
-						src={services[currentIndex]?.img}
-						alt={services[currentIndex]?.alt}
-						className="absolute inset-0 m-auto object-contain z-0 rounded-2xl"
-						style={{
-							maxWidth: "640px",
-							maxHeight: "70vh",
-							width: "100%",
-							height: "100%",
-							left: "50%",
-							top: "50%",
-							transform: "translate(-50%, -50%)",
-						}}
-						initial={{ opacity: 0 }}
-						animate={{ opacity: 1 }}
-						exit={{ opacity: 0 }}
-						transition={{ duration: 0.7, ease: "easeInOut" }}
-					/>
+				   <motion.img
+					   key={services[currentIndex]?.img}
+					   src={services[currentIndex]?.img}
+					   alt={services[currentIndex]?.alt}
+					   className="absolute inset-0 m-auto object-contain z-0 rounded-2xl pt-10 md:pt-16"
+					   style={{
+						   maxWidth: "640px",
+						   maxHeight: "50vh",
+						   width: "100%",
+						   height: "100%",
+						   left: "50%",
+						   top: "50%",
+						   transform: "translate(-50%, -50%)",
+					   }}
+					   initial={{ opacity: 0 }}
+					   animate={{ opacity: 1 }}
+					   exit={{ opacity: 0 }}
+					   transition={{ duration: 0.7, ease: "easeInOut" }}
+				   />
 				</AnimatePresence>
 
-				<div className="absolute inset-0 flex items-center justify-center z-10">
-					<motion.section
-						key={services[currentIndex]?.title}
-						className="relative w-full h-full flex flex-col md:flex-row items-center justify-center text-left px-4 md:px-16"
-						initial={{ opacity: 0, y: 40 }}
-						animate={{ opacity: 1, y: 0 }}
-						exit={{ opacity: 0, y: -40 }}
-						transition={{ duration: 0.7, ease: "easeInOut" }}
-					>
-						{/* Large number left */}
-						<div className="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 text-[12rem] font-bold text-black/10 select-none leading-none z-0">
-							{`0${currentIndex + 1}`}
-						</div>
+			   <div className="absolute inset-0 flex items-center justify-center z-10">
+				   <motion.section
+					   key={services[currentIndex]?.title}
+					   className="relative w-full h-full grid grid-cols-1 md:grid-cols-2 grid-rows-2 md:grid-rows-1 gap-0 px-4 md:px-16"
+					   initial={{ opacity: 0, y: 40 }}
+					   animate={{ opacity: 1, y: 0 }}
+					   exit={{ opacity: 0, y: -40 }}
+					   transition={{ duration: 0.7, ease: "easeInOut" }}
+				   >
+					   {/* Large number left */}
+					   <div className="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 text-[12rem] font-bold text-black/10 select-none leading-none z-0 pointer-events-none">
+						   {`0${currentIndex + 1}`}
+					   </div>
 
-						{/* Content */}
-						<div className="flex flex-col md:flex-row w-full items-center md:items-start justify-between relative z-10">
-							<div className="flex flex-col items-center md:items-start md:justify-center md:w-1/4">
-								<h2
-									className="font-sans font-bold text-[#0b1a4a] text-3xl md:text-6xl tracking-tight mb-6 md:mb-0 whitespace-normal"
-									style={{
-										writingMode: "horizontal-tb",
-										textOrientation: "mixed",
-										whiteSpace: "normal",
-										maxHeight: "80vh",
-										overflow: "visible",
-									}}
-								>
-									{services[currentIndex]?.title}
-								</h2>
-							</div>
-							<div className="flex flex-col md:w-3/5 items-start md:items-end md:pl-16">
-								<p className="text-black text-base md:text-lg font-medium mb-4 md:text-right">
-									{services[currentIndex]?.desc}
-								</p>
-								<span className="text-black/60 text-xs md:text-sm font-mono md:text-right">
-									Service {currentIndex + 1} of {services.length}
-								</span>
-							</div>
-						</div>
-					</motion.section>
-				</div>
+					   {/* Heading top-left */}
+					   <div className="flex flex-col items-start justify-start md:justify-start md:items-start md:col-start-1 md:row-start-1 md:row-end-2 md:col-end-2 z-10 pt-16 md:pt-24">
+						   <motion.h2
+							   className="font-sans font-bold text-[#0b1a4a] text-3xl md:text-6xl tracking-tight mb-4 md:mb-0 whitespace-normal bg-white/80 px-3 py-2 rounded-lg shadow-md"
+							   initial={{ opacity: 0, x: -40 }}
+							   animate={{ opacity: 1, x: 0 }}
+							   transition={{ duration: 0.7, delay: 0.1, ease: "easeInOut" }}
+						   >
+							   {services[currentIndex]?.title}
+						   </motion.h2>
+					   </div>
+
+					   {/* Description bottom-right */}
+					   <div className="flex flex-col items-end justify-end md:col-start-2 md:row-start-1 md:row-end-2 md:col-end-3 z-10 h-full w-full px-2 md:px-0">
+						   <motion.div
+							   className="bg-white/80 rounded-lg shadow-md p-4 md:p-8 w-full max-w-[90vw] md:max-w-xl mb-2 md:mb-8 ml-0 md:ml-auto overflow-x-auto"
+							   style={{ boxSizing: 'border-box' }}
+							   initial={{ opacity: 0, y: 40 }}
+							   animate={{ opacity: 1, y: 0 }}
+							   transition={{ duration: 0.7, delay: 0.2, ease: "easeInOut" }}
+							   whileHover={{ scale: 1.03, boxShadow: "0 8px 32px 0 rgba(31, 38, 135, 0.15)" }}
+						   >
+							   <p className="text-black text-base md:text-lg font-medium mb-2 text-right break-words whitespace-pre-line">
+								   {services[currentIndex]?.desc}
+							   </p>
+							   <span className="text-black/60 text-xs md:text-sm font-mono text-right block">
+								   Service {currentIndex + 1} of {services.length}
+							   </span>
+						   </motion.div>
+					   </div>
+				   </motion.section>
+			   </div>
 			</section>
 		</div>
 	);

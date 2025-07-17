@@ -13,17 +13,18 @@ const featuredMembers = [
 		linkedin: 'https://www.linkedin.com/in/bonita-aranha-4ab10188/',
 	},
 	{
-		name: 'Dilip Malani',
-		designation: 'Co-Founder',
-		image: '/lovable-uploads/b5e3ce80-fb57-47d6-9d64-9b2ae8eb0f8b.png',
-		linkedin: 'https://www.linkedin.com/in/dilip-malani-25901282/',
-	},
-	{
 		name: 'Dr. Harshul Vora',
 		designation: 'Chief Innovation Officer',
 		image: '/lovable-uploads/13b0f033-f86a-439c-b1ef-ec5ab9a0ff0f.png',
 		linkedin: 'https://www.linkedin.com/in/dr-harshul-vora-bb11549/?originalSubdomain=au',
 	},
+	{
+		name: 'Dilip Malani',
+		designation: 'Co-Founder',
+		image: '/lovable-uploads/b5e3ce80-fb57-47d6-9d64-9b2ae8eb0f8b.png',
+		linkedin: 'https://www.linkedin.com/in/dilip-malani-25901282/',
+	},
+	
 	{
 		name: 'Asish Kumar Pal',
 		designation: 'Chief Technical Officer',
@@ -114,11 +115,12 @@ const TeamAOS = () => {
 							data-aos-easing="ease-in-out"
 							style={{ transition: 'background 0.3s ease' }}
 						>
-							<div className="w-full h-72 mb-4 rounded-xl overflow-hidden shadow-lg border-4 border-[#FFA500]">
+							<div className={`w-full h-72 mb-4 rounded-xl overflow-hidden shadow-lg border-4 border-[#FFA500]${member.name === 'Asish Kumar Pal' ? '' : ''}`}>
 								<img
 									src={member.image}
 									alt={member.name}
 									className="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500"
+									style={member.name === 'Asish Kumar Pal' ? { objectPosition: 'center 35%' } : {}}
 									loading="lazy"
 								/>
 							</div>
@@ -142,9 +144,10 @@ const TeamAOS = () => {
 				</div>
 				<div className="w-full flex justify-center mt-10">
 					<a
-						href="/team"
-						className="inline-block px-8 py-3 text-lg font-bold rounded-full bg-[#001f3f] text-white shadow-lg hover:bg-[#FFA500] hover:text-[#001f3f] transition-colors duration-200"
+						// href="/team"
+						className="inline-block px-8 py-3 text-lg font-bold rounded-full bg-[#001f3f] text-white shadow-lg hover:bg-[#FFA500] hover:text-[#001f3f] transition-colors duration-200 cursor-pointer"
 						style={{ scrollBehavior: 'smooth' }}
+						onClick={() => window.location.assign('/team')}
 					>
 						Know More
 					</a>

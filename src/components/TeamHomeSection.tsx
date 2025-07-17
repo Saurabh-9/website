@@ -10,15 +10,16 @@ const teamMembers = [
 		image: '/lovable-uploads/15b03643-e0e4-424f-b9d8-6bc6cec632cd.png',
 	},
 	{
-		name: 'Dilip Malani',
-		position: 'Co-Founder',
-		image: '/lovable-uploads/b5e3ce80-fb57-47d6-9d64-9b2ae8eb0f8b.png',
-	},
-	{
 		name: 'Dr. Harshul Vora',
 		position: 'Chief Innovation Officer',
 		image: '/lovable-uploads/13b0f033-f86a-439c-b1ef-ec5ab9a0ff0f.png',
 	},
+	{
+		name: 'Dilip Malani',
+		position: 'Co-Founder',
+		image: '/lovable-uploads/b5e3ce80-fb57-47d6-9d64-9b2ae8eb0f8b.png',
+	},
+
 	{
 		name: 'Asish Kumar Pal',
 		position: 'Chief Technical Officer',

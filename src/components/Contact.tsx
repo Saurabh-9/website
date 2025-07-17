@@ -86,7 +86,6 @@ const Contact = () => {
               <span className="text-lg text-gray-900">bonita@beaconglobalfood.com</span>
             </div>
           </div>
-          {/* Noida (Regional) */}
           <div className="flex-1 min-w-[320px] max-w-xl bg-white rounded-2xl shadow-md p-8 border border-gray-200">
             <h3 className="text-2xl font-bold mb-4 text-[#F6A622]">Noida (Regional)</h3>
             <div className="text-xl font-semibold mb-2 text-gray-800">Beacon Global Foods</div>
@@ -114,6 +113,7 @@ const Contact = () => {
             </div>
           </div>
         </div>
+         
         {/* Header and Contact Form remain unchanged */}
         <div className="text-center mb-16 animate-on-scroll">
           <span className="text-[#FFA500] font-semibold text-sm uppercase tracking-wide">

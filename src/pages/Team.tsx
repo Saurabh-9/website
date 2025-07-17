@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Linkedin } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -13,17 +14,18 @@ const foundingMembers = [
 		linkedin: 'https://www.linkedin.com/in/bonita-aranha-4ab10188/',
 	},
 	{
-		name: 'Dilip Malani',
-		position: 'Co-Founder',
-		image: '/lovable-uploads/b5e3ce80-fb57-47d6-9d64-9b2ae8eb0f8b.png',
-		linkedin: 'https://www.linkedin.com/in/dilip-malani-25901282/',
-	},
-	{
 		name: 'Dr. Harshul Vora',
 		position: 'Chief Innovation Officer',
 		image: '/lovable-uploads/Screenshot2025-06-26at11.43.44AM.png',
 		linkedin: 'https://www.linkedin.com/in/dr-harshul-vora-bb11549/?originalSubdomain=au',
 	},
+	{
+		name: 'Dilip Malani',
+		position: 'Co-Founder',
+		image: '/lovable-uploads/b5e3ce80-fb57-47d6-9d64-9b2ae8eb0f8b.png',
+		linkedin: 'https://www.linkedin.com/in/dilip-malani-25901282/',
+	},
+	
 	{
 		name: 'Asish Kumar Pal',
 		position: 'Chief Technical Officer',
@@ -55,18 +57,23 @@ const advisoryBoard = [
 	},
 ];
 
-const TeamPage = () => {
-	useEffect(() => {
-		AOS.init({
-			duration: 900,
-			once: false,
-			offset: 80,
-			easing: 'ease-in-out',
-			mirror: true,
-			anchorPlacement: 'top-bottom',
-			delay: 0,
-		});
-	}, []);
+let aosInitialized = false;
+const Team = () => {
+  useEffect(() => {
+	if (!aosInitialized) {
+	  AOS.init({
+		duration: 900,
+		once: false,
+		offset: 80,
+		easing: 'ease-in-out',
+		mirror: true,
+		anchorPlacement: 'top-bottom',
+		delay: 0,
+	  });
+	  aosInitialized = true;
+	}
+	AOS.refresh();
+  });
 
 	return (
 		<div className="min-h-screen bg-white flex flex-col">
@@ -155,4 +162,4 @@ const TeamPage = () => {
 	);
 };
 
-export default TeamPage;
+export default Team;

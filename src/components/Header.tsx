@@ -56,7 +56,7 @@ const Header = () => {
     { label: 'Home', href: 'home' },
     { label: 'About', href: '/about', isPage: true },
     { label: 'Services', href: 'services' },
-    { label: 'Team', href: 'team' },
+    { label: 'Team', href: '/team', isPage: true },
     { label: 'Blog', href: '/blog', isPage: true }, // Added Blog link
     { label: 'Contact', href: '/contact', isPage: true },
   ];
@@ -77,7 +77,7 @@ const Header = () => {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled || location.pathname.startsWith('/blog') || location.pathname.startsWith('/team') || location.pathname.startsWith('/contact')
           ? 'bg-white/95 backdrop-blur-md shadow-lg'
-          : 'bg-transparent'
+          : 'bg-white/95 backdrop-blur-md shadow-lg'
       }`}
     >
       <div className="container-custom">

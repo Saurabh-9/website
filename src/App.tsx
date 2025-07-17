@@ -17,7 +17,7 @@ import ServiceLabellingLicensing from "./pages/services/labelling-licensing";
 import IdeationPage from "./pages/Ideation";
 import Blog from './pages/Blog';
 import BlogDetail from './pages/BlogDetail';
-import TeamPage from './pages/Team';
+import Team from './pages/Team';
 
 const queryClient = new QueryClient();
 
@@ -42,7 +42,7 @@ function App() {
             <Route path="/services/labelling-licensing" element={<ServiceLabellingLicensing />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:id" element={<BlogDetail />} />
-            <Route path="/team" element={<TeamPage />} />
+            <Route path="/team" element={<Team />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </TooltipProvider>

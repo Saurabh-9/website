@@ -14,7 +14,7 @@ import Industries from '@/components/Industries';
 import Chatbot from "@/components/Chatbot";
 import TeamAOS from '@/components/TeamAOS';
 import ParallaxSection from '@/components/ParallaxSection';
-// import WhyChooseUs from '@/components/WhyChooseUs';
+import WhyChooseUs from '@/components/WhyChooseUs';
 
 const Index = () => {
   useScrollAnimation();
@@ -37,9 +37,8 @@ const Index = () => {
       <Header />
       <main>
         <Hero />
-     
         <About />
-        {/* <WhyChooseUs /> */}
+        <WhyChooseUs />
         <ParallaxSection backgroundImage="/lovable-uploads/lab.jpg">
           <div className="text-center text-white py-16" data-aos="fade-in">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Lab-Driven Innovation</h2>
@@ -47,19 +46,19 @@ const Index = () => {
           </div>
         </ParallaxSection>
         <TeamAOS />
+        <CFTRICollaboration />
         <Services />
         <Industries />
-        <CFTRICollaboration />
         <Clients />
         <Testimonials />
         {/* CTA instead of Contact section */}
         <div className="w-full flex justify-center py-16 bg-beacon-green-50">
-          <a
-            href="/contact"
+          <button
             className="inline-block px-10 py-4 text-lg font-bold rounded-full bg-beacon-green-600 text-white shadow-lg hover:bg-beacon-gold-500 transition-colors duration-200"
+            onClick={() => window.location.assign('/contact')}
           >
             Get in Touch with Us
-          </a>
+          </button>
         </div>
       </main>
       <Footer />

@@ -28,12 +28,14 @@ const Logo = ({ className = "", textClassName = "" }) => (
     {/* Wordmark */}
     <div className={`flex flex-col justify-center ${textClassName}`} style={{ minWidth: "7.5rem", lineHeight: 1.1 }}>
       <div className="flex items-center">
-        <span style={{ fontFamily: "'Unbounded', 'Syne', sans-serif", color: "#0b0b3b", fontWeight: 700, fontSize: "1.5rem", letterSpacing: "0.02em", textTransform: "uppercase" }}>B</span>
-        <span style={{ fontFamily: "'Unbounded', 'Syne', sans-serif", color: "#0b0b3b", fontWeight: 700, fontSize: "1.5rem", letterSpacing: "0.02em", textTransform: "uppercase" }}>E</span>
-        <BeaconA color="#0b0b3b" size={24} />
-        <span style={{ fontFamily: "'Unbounded', 'Syne', sans-serif", color: "#0b0b3b", fontWeight: 700, fontSize: "1.5rem", letterSpacing: "0.02em", textTransform: "uppercase" }}>C</span>
+        <span style={{ fontFamily: "'Unbounded', 'Syne', sans-serif", color: "#0b0b3b", fontWeight: 700, fontSize: "1.5rem", letterSpacing: "-0.04em", textTransform: "uppercase" }}>B</span>
+        <span style={{ fontFamily: "'Unbounded', 'Syne', sans-serif", color: "#0b0b3b", fontWeight: 700, fontSize: "1.5rem", letterSpacing: "-0.04em", textTransform: "uppercase" }}>E</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', margin: '0 -0.32em' }}>
+          <BeaconA color="#0b0b3b" size={24} />
+        </span>
+        <span style={{ fontFamily: "'Unbounded', 'Syne', sans-serif", color: "#0b0b3b", fontWeight: 700, fontSize: "1.5rem", letterSpacing: "-0.04em", textTransform: "uppercase" }}>C</span>
         <BeaconO size={24} />
-        <span style={{ fontFamily: "'Unbounded', 'Syne', sans-serif", color: "#0b0b3b", fontWeight: 700, fontSize: "1.5rem", letterSpacing: "0.02em", textTransform: "uppercase" }}>N</span>
+        <span style={{ fontFamily: "'Unbounded', 'Syne', sans-serif", color: "#0b0b3b", fontWeight: 700, fontSize: "1.5rem", letterSpacing: "-0.04em", textTransform: "uppercase" }}>N</span>
         <span style={{ width: "0.7em" }}></span>
         <span style={{ fontFamily: "'Unbounded', 'Syne', sans-serif", color: "#0b0b3b", fontWeight: 700, fontSize: "1.5rem", letterSpacing: "0.02em", textTransform: "uppercase" }}>G</span>
         <span style={{ fontFamily: "'Unbounded', 'Syne', sans-serif", color: "#0b0b3b", fontWeight: 700, fontSize: "1.5rem", letterSpacing: "0.02em", textTransform: "uppercase" }}>L</span>

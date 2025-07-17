@@ -11,17 +11,18 @@ const foundingMembers = [
 		linkedin: 'https://www.linkedin.com/in/bonita-aranha-4ab10188/',
 	},
 	{
-		name: 'Dilip Malani',
-		position: 'Co-Founder',
-		image: '/lovable-uploads/b5e3ce80-fb57-47d6-9d64-9b2ae8eb0f8b.png',
-		linkedin: 'https://www.linkedin.com/in/dilip-malani-25901282/',
-	},
-	{
 		name: 'Dr. Harshul Vora',
 		position: 'Chief Innovation Officer',
 		image: '/lovable-uploads/13b0f033-f86a-439c-b1ef-ec5ab9a0ff0f.png',
 		linkedin: 'https://www.linkedin.com/in/dr-harshul-vora-bb11549/?originalSubdomain=au',
 	},
+	{
+		name: 'Dilip Malani',
+		position: 'Co-Founder',
+		image: '/lovable-uploads/b5e3ce80-fb57-47d6-9d64-9b2ae8eb0f8b.png',
+		linkedin: 'https://www.linkedin.com/in/dilip-malani-25901282/',
+	},
+	
 	{
 		name: 'Asish Kumar Pal',
 		position: 'Chief Technical Officer',
@@ -41,16 +42,17 @@ const advisoryBoard = [
 		position: 'FROZEN / RTC / RTE',
 		image: '/lovable-uploads/Singh.png',
 	},
-	{
-		name: 'Gautam Patekar',
-		position: 'Pet Food',
-		image: '/lovable-uploads/Advisory.png',
-	},
+	
 	{
 		name: 'Anand Sarkar',
 		position: 'Packaging Expert',
 		image: '/lovable-uploads/Advisor.png',
 	},
+	{
+		name: 'Gautam Patekar',
+		position: 'Pet Food',
+		image: '/lovable-uploads/Advisory.png',
+	}
 ];
 
 const TeamPage = () => (
@@ -73,7 +75,15 @@ const TeamPage = () => (
 										src={member.image}
 										alt={member.name}
 										className="w-full h-full object-cover rounded-xl shadow-lg relative z-10 transition-transform duration-300 group-hover:scale-105 group-focus:scale-105 group-active:scale-105"
-										style={{ aspectRatio: '1/1', minHeight: '176px', minWidth: '176px', maxHeight: '320px', maxWidth: '320px' }}
+										style={{
+											aspectRatio: '1/1',
+											minHeight: '176px',
+											minWidth: '176px',
+											maxHeight: '320px',
+											maxWidth: '320px',
+											objectPosition:
+												member.name === 'Asish Kumar Pal' ? 'center 15%' : 'center 10%'
+										}}
 										loading="lazy"
 									/>
 								</div>
@@ -110,7 +120,19 @@ const TeamPage = () => (
 										src={member.image}
 										alt={member.name}
 										className="w-full h-full object-cover rounded-xl shadow-lg relative z-10 transition-transform duration-300 group-hover:scale-105 group-focus:scale-105 group-active:scale-105"
-										style={{ aspectRatio: '1/1', minHeight: '176px', minWidth: '176px', maxHeight: '320px', maxWidth: '320px' }}
+										style={{
+											aspectRatio: '1/1',
+											minHeight: '176px',
+											minWidth: '176px',
+											maxHeight: '320px',
+											maxWidth: '320px',
+											objectPosition:
+												member.name === 'Subrata Sen'
+													? 'center 5%'
+													: member.name === 'Anand Sarkar'
+														? 'center 2%'
+														: 'center 20%'
+										}}
 										loading="lazy"
 									/>
 								</div>
