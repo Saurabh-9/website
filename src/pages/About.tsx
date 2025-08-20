@@ -96,13 +96,8 @@ const AboutPage = () => {
 								margin: "0 auto",
 							}}
 						>
-							At Beacon Global Food Consultancy, our foundation is built on the
-							expertise and passion of alumni from the prestigious Central Food
-							Technological Research Institute (CFTRI), India. With over 100+
-							years of collective experience in the food and beverage industry, our
-							team has held key roles in leading FMCG and ingredient companies,
-							including ITC, Britannia, Olam, DS Group, Synthite, Firmenich and
-							Doehler.
+							Beacon Global Food is a CFTRI-alumni-led food innovation and consulting company that helps brands transform ideas into successful products. With 120+ years of collective expertise across FMCG giants and global food companies, our team combines science, strategy, and execution to empower businesses at every stage — from startups to large-scale manufacturers.
+Our leadership brings deep international experience from India, Africa, and Australia, supported by a strong global CFTRI network. We don’t just advise — we co-create, delivering end-to-end solutions that turn concepts into market-ready realities.
 							<br />
 							<br />
 							We offer a comprehensive range of services from new product
