@@ -149,7 +149,7 @@ const Industries: React.FC = () => {
 					</div>
 				</ScrollFadeIn>
 				{/* 4 cards per row, 4 rows, with animation */}
-				<div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-8 items-stretch">
+				<div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8 items-stretch">
 					{displayedIndustries.map((item, idx) => (
 						<motion.div
 							key={item.name}
@@ -164,7 +164,7 @@ const Industries: React.FC = () => {
 							data-aos-easing="ease-in-out"
 						>
 							<motion.div
-								className="w-full h-48 md:h-56 lg:h-60 overflow-hidden rounded-xl shadow-lg bg-white group-hover:shadow-2xl group-hover:scale-[1.06] group-hover:ring-2 group-hover:ring-[#FFA500] transition-all duration-200 flex"
+							className="w-full h-28 sm:h-36 md:h-48 lg:h-60 overflow-hidden rounded-xl shadow-lg bg-white group-hover:shadow-2xl group-hover:scale-[1.06] group-hover:ring-2 group-hover:ring-[#FFA500] transition-all duration-200 flex"
 								whileHover={{ scale: 1.06, boxShadow: "0 8px 32px 0 #FFA50055, 0 2px 16px 0 #07043233" }}
 								transition={{ type: "spring", stiffness: 300, damping: 18 }}
 							>
@@ -178,7 +178,7 @@ const Industries: React.FC = () => {
 								/>
 							</motion.div>
 							<motion.div
-								className="font-semibold text-base text-gray-900 text-center mt-3"
+							className="font-semibold text-sm sm:text-base text-gray-900 text-center mt-2"
 								initial={{ opacity: 0, y: 30 }}
 								whileInView={{ opacity: 1, y: 0 }}
 								viewport={{ once: false, amount: 0.3 }}

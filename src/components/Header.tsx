@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, Phone, Mail } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import Logo from './Logo';
@@ -8,7 +8,7 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showServices, setShowServices] = useState(false);
-  const [dropdownHover, setDropdownHover] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -69,14 +69,26 @@ const Header = () => {
     { label: 'Labelling, Licensing and Certification', path: '/services/labelling-licensing' },
   ];
 
-  const dropdownVisible = showServices || dropdownHover;
+  const dropdownVisible = showServices;
   let hideDropdownTimeout: NodeJS.Timeout;
+
+  // Click outside to close dropdown
+  useEffect(() => {
+    if (!showServices) return;
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setShowServices(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [showServices]);
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled || location.pathname.startsWith('/blog') || location.pathname.startsWith('/team') || location.pathname.startsWith('/contact')
-          ? 'bg-white/95 backdrop-blur-md shadow-lg'
+        location.pathname === '/' && !isScrolled
+          ? 'bg-transparent shadow-none'
           : 'bg-white/95 backdrop-blur-md shadow-lg'
       }`}
     >
@@ -86,7 +98,9 @@ const Header = () => {
           <div className="flex items-center space-x-3 cursor-pointer mr-auto min-w-0"
             onClick={() => navigate('/')}
           >
-            <Logo />
+            <div className="bg-white/95 rounded-2xl px-3 py-1 flex items-center">
+              <Logo />
+            </div>
           </div>
 
           {/* Desktop Navigation */}
@@ -96,10 +110,7 @@ const Header = () => {
                 <div
                   key={item.href}
                   className="relative"
-                  onMouseEnter={() => setShowServices(true)}
-                  onMouseLeave={() => setShowServices(false)}
-                  onFocus={() => setShowServices(true)}
-                  onBlur={() => setShowServices(false)}
+                  ref={dropdownRef}
                 >
                   <motion.button
                     className={`font-medium text-black transition-colors duration-300 hover:text-[#FFA500]`}
@@ -108,6 +119,9 @@ const Header = () => {
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.05 * idx, type: 'spring', stiffness: 120 }}
+                    onClick={() => setShowServices((v) => !v)}
+                    aria-haspopup="true"
+                    aria-expanded={showServices}
                   >
                     Services
                   </motion.button>
@@ -117,18 +131,22 @@ const Header = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10 }}
                       className="absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-gray-200 z-50"
-                      onMouseEnter={() => setShowServices(true)}
-                      onMouseLeave={() => setShowServices(false)}
                     >
                       <ul className="py-2">
                         {serviceDropdown.map((service) => (
                           <li key={service.path}>
-                            <button
+                            <a
+                              href={service.path}
+                              onClick={e => {
+                                e.preventDefault();
+                                setShowServices(false);
+                                navigate(service.path);
+                              }}
                               className="block w-full text-left px-6 py-3 text-gray-900 hover:bg-[#FFA500]/10 hover:text-[#FFA500] font-medium transition-colors duration-200"
-                              onClick={() => navigate(service.path)}
+                              role="menuitem"
                             >
                               {service.label}
-                            </button>
+                            </a>
                           </li>
                         ))}
                       </ul>
@@ -164,9 +182,9 @@ const Header = () => {
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? (
-              <X className={`w-6 h-6 ${isScrolled ? 'text-gray-900' : 'text-white'}`} />
+              <X className="w-6 h-6 text-gray-900" />
             ) : (
-              <Menu className={`w-6 h-6 ${isScrolled ? 'text-gray-900' : 'text-white'}`} />
+              <Menu className="w-6 h-6 text-gray-900" />
             )}
           </button>
         </nav>
@@ -175,22 +193,52 @@ const Header = () => {
         {isMenuOpen && (
           <div className="lg:hidden absolute top-full left-0 right-0 bg-white shadow-xl border-t border-gray-200">
             <div className="py-6 px-4 space-y-4">
-              {navItems.map((item) => (
-                <button
-                  key={item.href}
-                  onClick={() => {
-                    if (item.isPage) {
-                      navigate(item.href);
-                    } else {
-                      scrollToSection(item.href);
-                    }
-                  }}
-                  className={`block w-full text-left py-2 font-medium transition-colors duration-300 
-                    ${isScrolled ? 'text-black' : 'text-white'} hover:text-[#FFA500]`}
-                >
-                  {item.label}
-                </button>
-              ))}
+              {navItems.map((item) =>
+                item.label === 'Services' ? (
+                  <div key="mobile-services-dropdown">
+                    <button
+                      onClick={() => setShowServices((v) => !v)}
+                      className="block w-full text-left py-2 font-medium transition-colors duration-300 text-gray-900 hover:text-[#FFA500] flex items-center justify-between"
+                      aria-expanded={showServices}
+                    >
+                      <span>Services</span>
+                      <span className="ml-2">{showServices ? '▲' : '▼'}</span>
+                    </button>
+                    {showServices && (
+                      <div className="pl-4 mt-1 space-y-1">
+                        {serviceDropdown.map((service) => (
+                          <button
+                            key={service.path}
+                            onClick={() => {
+                              setShowServices(false);
+                              setIsMenuOpen(false);
+                              navigate(service.path);
+                            }}
+                            className="block w-full text-left py-2 text-gray-700 hover:text-[#FFA500] text-sm"
+                          >
+                            {service.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <button
+                    key={item.href}
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                      if (item.isPage) {
+                        navigate(item.href);
+                      } else {
+                        scrollToSection(item.href);
+                      }
+                    }}
+                    className="block w-full text-left py-2 font-medium transition-colors duration-300 text-gray-900 hover:text-[#FFA500]"
+                  >
+                    {item.label}
+                  </button>
+                )
+              )}
               <div className="border-t border-gray-200 pt-4">
                 <a
                   href="mailto:info@beaconglobalfoods.com"

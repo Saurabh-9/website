@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import { FaLinkedin } from 'react-icons/fa';
@@ -96,7 +97,7 @@ const TeamAOS = () => {
 			<div className="container-custom mx-auto px-4">
 				<h2
 					ref={headingRef}
-					className="text-5xl md:text-6xl font-extrabold text-center mb-6 font-['Playfair_Display'] relative z-10 split-reveal-heading text-black"
+					className="text-3xl md:text-5xl font-extrabold text-center mb-6 font-['Playfair_Display'] relative z-10 split-reveal-heading text-black"
 					data-aos="fade-up"
 				>
 					Meet Our Leaders
@@ -143,14 +144,13 @@ const TeamAOS = () => {
 					))}
 				</div>
 				<div className="w-full flex justify-center mt-10">
-					<a
-						// href="/team"
+					<Link
+						to="/team"
 						className="inline-block px-8 py-3 text-lg font-bold rounded-full bg-[#001f3f] text-white shadow-lg hover:bg-[#FFA500] hover:text-[#001f3f] transition-colors duration-200 cursor-pointer"
 						style={{ scrollBehavior: 'smooth' }}
-						onClick={() => window.location.assign('/team')}
 					>
 						Know More
-					</a>
+					</Link>
 				</div>
 			</div>
 			{/* Parallax/reveal effect for section title */}

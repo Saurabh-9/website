@@ -61,7 +61,7 @@ const TeamPage = () => (
 		<main className="flex-1 py-12 px-4 md:px-0">
 			<div className="max-w-5xl mx-auto">
 				<h1 className="text-3xl md:text-4xl font-extrabold text-center mb-12 text-[#001f3f] bg-gradient-to-r from-[#FFA500] via-[#FFD966] to-[#001f3f] text-transparent bg-clip-text animate-on-scroll" data-aos="fade-up">
-					Meet Our Team
+															
 				</h1>
 				<section className="mb-16">
 					<h2 className="text-2xl font-semibold text-[#001f3f] mb-8 text-center animate-on-scroll" data-aos="fade-up" data-aos-delay="100">

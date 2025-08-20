@@ -278,22 +278,7 @@
   100% { transform: scale(1); }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
 
-::-webkit-scrollbar-track {
-  @apply bg-gray-100;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-beacon-green-500 rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-beacon-green-600;
-}
 
 /* Loading spinner */
 .loading-spinner {

@@ -17,7 +17,7 @@ import ServiceLabellingLicensing from "./pages/services/labelling-licensing";
 import IdeationPage from "./pages/Ideation";
 import Blog from './pages/Blog';
 import BlogDetail from './pages/BlogDetail';
-import Team from './pages/Team';
+import Team from './pages/Team.tsx';
 
 const queryClient = new QueryClient();
 
